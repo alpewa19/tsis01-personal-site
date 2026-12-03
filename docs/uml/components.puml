@@ -1,0 +1,29 @@
+@startuml components
+title Components: content, build, hosting
+package "Repository (GitHub)" {
+  [content/kk.json] as KK
+  [content/ru.json] as RU
+  [content/en.json] as EN
+  [src/layout.mjs] as Layout
+  [src/pages.mjs] as Pages
+  [src/css/site.css] as CSS
+  [src/js/site.js] as JS
+  [build.mjs] as Build
+  [tests/*.test.mjs] as Tests
+}
+folder "dist/" as Dist
+cloud "InfinityFree\nhtdocs over HTTPS" as Host
+actor Visitor
+
+KK --> Build
+RU --> Build
+EN --> Build
+Layout --> Build
+Pages --> Build
+CSS --> Build : copied
+JS --> Build : copied
+Build --> Dist : 7 pages x 3 languages\n+ index.html, 404.html, .htaccess
+Tests ..> Dist : check
+Dist --> Host : upload (File Manager / FTP)
+Visitor --> Host : HTTPS
+@enduml

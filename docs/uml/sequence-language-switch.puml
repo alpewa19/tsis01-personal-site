@@ -1,0 +1,25 @@
+@startuml sequence-language-switch
+title Visitor switches language (D1: static page per language)
+actor Visitor
+participant Browser
+participant "InfinityFree\n(Apache, htdocs)" as Host
+
+Visitor -> Browser : open https://<subdomain>/
+Browser -> Host : GET /
+Host --> Browser : index.html (language picker)
+Browser -> Browser : read navigator.languages\n(kk / ru / en, else en)
+Browser -> Host : GET /ru/index.html
+Host --> Browser : 200, <html lang="ru">
+Visitor -> Browser : open "Projects"
+Browser -> Host : GET /ru/projects.html
+Host --> Browser : 200
+Visitor -> Browser : click "ҚАЗ" in the switcher
+note right of Browser : the link already points to\n/kk/projects.html (same page)
+Browser -> Host : GET /kk/projects.html
+Host --> Browser : 200, <html lang="kk">
+Browser --> Visitor : same page in Kazakh
+alt URL does not exist
+  Browser -> Host : GET /kk/unknown.html
+  Host --> Browser : 404, 404.html (three languages)
+end
+@enduml
