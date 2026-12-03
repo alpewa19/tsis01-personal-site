@@ -129,15 +129,15 @@
         "name": "club-gear-desk-a6",
         "what": "An equipment reservation feature for a fictional student club. It was built twice against one contract: in plain JavaScript and in the Node-RED low-code tool. The work includes AI agent code review and security testing.",
         "stack": "JavaScript, Node-RED",
-        "role": "TODO",
+        "role": "Individual course assignment",
         "repo": "https://github.com/alpewa19/club-gear-desk-a6",
         "demo": "https://alpewa19.github.io/club-gear-desk-a6/code-based/"
       },
       {
         "name": "smart-campus-practice-12",
         "what": "A Smart Campus room availability checker, built in code and with a low-code tool to compare the two approaches.",
-        "stack": "TODO",
-        "role": "TODO",
+        "stack": "JavaScript, Node-RED",
+        "role": "Individual course assignment",
         "repo": "https://github.com/alpewa19/smart-campus-practice-12",
         "demo": ""
       },
@@ -145,7 +145,7 @@
         "name": "cs50p-prediction-checker",
         "what": "The final project for CS50P: a Python program that checks prediction results, with pytest tests.",
         "stack": "Python, pytest",
-        "role": "TODO",
+        "role": "Individual course assignment",
         "repo": "https://github.com/alpewa19/cs50p-prediction-checker",
         "demo": ""
       },
@@ -153,15 +153,15 @@
         "name": "ADS_Labs",
         "what": "Lab work in C++ for the Algorithms and Data Structures course.",
         "stack": "C++",
-        "role": "TODO",
+        "role": "Individual course assignment",
         "repo": "https://github.com/alpewa19/ADS_Labs",
         "demo": ""
       },
       {
         "name": "color_palette_explorer",
         "what": "A web tool for building colour palettes with HSL sliders.",
-        "stack": "TODO",
-        "role": "TODO",
+        "stack": "HTML, CSS, JavaScript",
+        "role": "Personal project",
         "repo": "https://github.com/alpewa19/color_palette_explorer",
         "demo": "https://colorpaletteexplorer.netlify.app/"
       }

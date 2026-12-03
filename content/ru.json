@@ -129,15 +129,15 @@
         "name": "club-gear-desk-a6",
         "what": "Функция бронирования инвентаря для вымышленного студенческого клуба. Сделана дважды по одному контракту: на чистом JavaScript и в low-code инструменте Node-RED. В работу входят ревью кода AI-агентом и тестирование безопасности.",
         "stack": "JavaScript, Node-RED",
-        "role": "TODO",
+        "role": "Индивидуальное учебное задание",
         "repo": "https://github.com/alpewa19/club-gear-desk-a6",
         "demo": "https://alpewa19.github.io/club-gear-desk-a6/code-based/"
       },
       {
         "name": "smart-campus-practice-12",
         "what": "Проверка свободных аудиторий для Smart Campus, сделанная кодом и в low-code инструменте, чтобы сравнить два подхода.",
-        "stack": "TODO",
-        "role": "TODO",
+        "stack": "JavaScript, Node-RED",
+        "role": "Индивидуальное учебное задание",
         "repo": "https://github.com/alpewa19/smart-campus-practice-12",
         "demo": ""
       },
@@ -145,7 +145,7 @@
         "name": "cs50p-prediction-checker",
         "what": "Финальный проект CS50P: программа на Python, которая проверяет результаты прогнозов, с тестами на pytest.",
         "stack": "Python, pytest",
-        "role": "TODO",
+        "role": "Индивидуальное учебное задание",
         "repo": "https://github.com/alpewa19/cs50p-prediction-checker",
         "demo": ""
       },
@@ -153,15 +153,15 @@
         "name": "ADS_Labs",
         "what": "Лабораторные работы на C++ по курсу «Алгоритмы и структуры данных».",
         "stack": "C++",
-        "role": "TODO",
+        "role": "Индивидуальное учебное задание",
         "repo": "https://github.com/alpewa19/ADS_Labs",
         "demo": ""
       },
       {
         "name": "color_palette_explorer",
         "what": "Веб-инструмент для подбора цветовых палитр с помощью ползунков HSL.",
-        "stack": "TODO",
-        "role": "TODO",
+        "stack": "HTML, CSS, JavaScript",
+        "role": "Личный проект",
         "repo": "https://github.com/alpewa19/color_palette_explorer",
         "demo": "https://colorpaletteexplorer.netlify.app/"
       }
