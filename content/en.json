@@ -89,24 +89,60 @@
     "intro": "Courses I have taken at KBTU and on my own.",
     "year3Heading": "3rd year (current)",
     "year3": [
-      "Software Engineering",
-      "Cybersecurity Essentials",
-      "Networks and Security",
-      "Basics of Information Systems",
-      "Business Information Systems",
-      "Cross-Cultural Communication (English)"
+      {
+        "name": "Software Engineering",
+        "desc": "Requirements, UML, testing, code review and AI-assisted development. Coursework includes the Smart Campus practices and this site."
+      },
+      {
+        "name": "Cybersecurity Essentials",
+        "desc": "Threats, attacks and the basic protection of systems and data."
+      },
+      {
+        "name": "Networks and Security",
+        "desc": "How networks work and how to protect them, with a lab on AAA (authentication, authorisation, accounting)."
+      },
+      {
+        "name": "Basics of Information Systems",
+        "desc": "Information systems fundamentals, with practical works and command-line labs."
+      },
+      {
+        "name": "Business Information Systems",
+        "desc": "How information systems support a business, with a team project and presentations."
+      },
+      {
+        "name": "Cross-Cultural Communication (English)",
+        "desc": "Communication across cultures, in English: case studies, presentations and listening tasks."
+      }
     ],
     "year2Heading": "2nd year",
     "year2": [
-      "Algorithms and Data Structures",
-      "Cryptography",
-      "IT Infrastructure",
-      "Kazakh language"
+      {
+        "name": "Algorithms and Data Structures",
+        "desc": "Algorithms and data structures, with labs in C++."
+      },
+      {
+        "name": "Cryptography",
+        "desc": "Ciphers and the basics of modern cryptography."
+      },
+      {
+        "name": "IT Infrastructure",
+        "desc": "Servers, networks and services that keep IT systems running."
+      },
+      {
+        "name": "Kazakh language",
+        "desc": "Kazakh language course."
+      }
     ],
     "selfHeading": "Self-study",
     "self": [
-      "Python: Harvard CS50P course",
-      "Machine learning: my own study plan"
+      {
+        "name": "Harvard CS50P (Python)",
+        "desc": "Harvard's introduction to programming with Python, finished with a final project."
+      },
+      {
+        "name": "Machine learning study plan",
+        "desc": "A study plan I made for myself: Python, NumPy and the maths behind machine learning."
+      }
     ]
   },
   "hobbies": {
@@ -195,7 +231,7 @@
     "subject": "Message from the website",
     "bodyFrom": "From",
     "privacyHeading": "Privacy",
-    "privacy": "This site does not use cookies, analytics or third-party scripts and stores nothing about visitors. The contact form does not send data anywhere: it only opens your own mail app with the text you typed. Pages contain only information I chose to publish."
+    "privacy": "This site sets no cookies of its own and uses no analytics or third-party scripts. The free hosting provider (InfinityFree) runs a technical anti-bot check that sets its own cookie, and keeps standard server logs. The contact form does not send data anywhere: it only opens your own mail app with the text you typed. Pages contain only information I chose to publish."
   },
   "footer": {
     "privacyLink": "No cookies or analytics. Privacy statement",

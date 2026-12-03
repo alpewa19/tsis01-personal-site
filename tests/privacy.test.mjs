@@ -19,7 +19,6 @@ const PATTERNS = [
   ['private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['GitHub token', /\bgh[pousr]_[A-Za-z0-9]{30,}\b/],
   ['password assignment', /\b(password|passwd|ftp_pass)\s*[:=]\s*['"][^'"]{4,}/i],
-  ['gmail address', /[A-Za-z0-9._%+-]+@gmail\.com/i],
 ]
 
 const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
@@ -32,12 +31,24 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' 
 
 const built = fs.existsSync(path.join(ROOT, 'dist')) ? walk(path.join(ROOT, 'dist')).filter((f) => /\.(html|css|js|htaccess)$|\.htaccess$/.test(f)) : []
 
+// R17: the public repository includes its history, so scan every committed version too.
+const history = execFileSync('git', ['log', '-p', '--all', '--', '.', ':!tests/privacy.test.mjs'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+
 for (const [name, re] of PATTERNS) {
-  test(`no ${name} in tracked source or dist/`, () => {
-    const hits = [...tracked, ...built].filter((f) => re.test(fs.readFileSync(f, 'utf8')))
-    assert.deepEqual(hits.map((f) => path.relative(ROOT, f)), [])
+  test(`no ${name} in tracked source, dist/ or git history`, () => {
+    assert.ok(built.length > 0, 'dist/ is empty: run npm run build first (R11)')
+    const hits = [...tracked, ...built].filter((f) => re.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f))
+    if (re.test(history)) hits.push('git history')
+    assert.deepEqual(hits, [])
   })
 }
+
+// R2: only the configured contact address may appear; the owner's main address never.
+test('no e-mail address other than the configured contact address in dist/', () => {
+  const allowed = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'en.json'), 'utf8')).contact.email
+  const found = built.flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]+/g)].map((m) => m[0]))
+  assert.deepEqual([...new Set(found)].filter((e) => e !== allowed), [])
+})
 
 test('dist/ makes no requests to other hosts (NFR-05, NFR-06)', () => {
   assert.ok(built.length > 0, 'run npm run build first')

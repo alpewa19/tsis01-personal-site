@@ -1,6 +1,6 @@
 {
   "base": "local dist/",
-  "ranAt": "2026-12-03T12:29:01.860Z",
+  "ranAt": "2026-12-03T12:46:18.693Z",
   "results": [
     {
       "id": "TC-01",
@@ -22,9 +22,9 @@
     },
     {
       "id": "TC-04",
-      "name": "Kazakh letters",
-      "pass": true,
-      "detail": "letters seen: і ұ ғ ө ә қ ң ү"
+      "name": "Kazakh letters and translation completeness",
+      "pass": false,
+      "detail": "letters seen: і ұ ғ ө ә қ ң ү; kk/index: shows TODO; kk/education: shows TODO; kk/hobbies: shows TODO; kk/plans: shows TODO"
     },
     {
       "id": "TC-05",
@@ -42,13 +42,13 @@
       "id": "TC-07",
       "name": "link check",
       "pass": true,
-      "detail": "25 internal checked; external: https://github.com/alpewa19 https://github.com/alpewa19/club-gear-desk-a6 https://alpewa19.github.io/club-gear-desk-a6/code-based/ https://github.com/alpewa19/smart-campus-practice-12 https://github.com/alpewa19/cs50p-prediction-checker https://github.com/alpewa19/ADS_Labs https://github.com/alpewa19/color_palette_explorer https://colorpaletteexplorer.netlify.app/"
+      "detail": "25 internal and 8 external checked"
     },
     {
       "id": "TC-08",
       "name": "contact form",
-      "pass": true,
-      "detail": "recipient: TODO; mailto: mailto:TODO?subject=Message%20from%20the%20website&body=Hi%20%26%20welcome%3F%0A; success: Your mail app should open now. Nothing was stored on this site.; "
+      "pass": false,
+      "detail": "recipient: TODO; mailto: mailto:TODO?subject=Message%20from%20the%20website&body=Hi%20%26%20welcome%3F%0A; kk: contact address not configured (TODO); ru: contact address not configured (TODO); en: contact address not configured (TODO)"
     },
     {
       "id": "TC-09",
@@ -78,7 +78,7 @@
       "id": "TC-13",
       "name": "root redirect",
       "pass": true,
-      "detail": "landed on /ru/index.html"
+      "detail": "ru-RU -> /ru/, kk-KZ -> /kk/, de-DE -> /en/"
     },
     {
       "id": "TC-14",

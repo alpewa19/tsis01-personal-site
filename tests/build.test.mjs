@@ -69,10 +69,13 @@ test('NFR-05 / NFR-06: no external scripts, styles or images', () => {
   }
 });
 
-test('NFR-04 / AC-11: no e-mail addresses or phone numbers in the built pages', () => {
+test('NFR-04 / AC-11: no e-mail address except the configured contact address, no phone numbers', () => {
+  // R2: the contact form needs one address (FR-07, FR-09); any other address is a leak.
+  const allowed = JSON.parse(readFileSync(join(ROOT, 'content', 'en.json'), 'utf8')).contact.email;
   for (const file of htmlFiles(DIST)) {
     const text = readFileSync(file, 'utf8');
-    assert.doesNotMatch(text, /[\w.+-]+@[\w-]+\.[\w.]+/, `${file}: looks like an e-mail address`);
+    const emails = [...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]).filter((e) => e !== allowed);
+    assert.deepEqual(emails, [], `${file}: unexpected e-mail address`);
     assert.doesNotMatch(text, /\+?7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/, `${file}: looks like a phone number`);
   }
 });
@@ -89,4 +92,17 @@ test('NFR-07: release build refuses "TODO" values while any are left', () => {
   assert.equal(failed, hasTodo);
   // Restore a normal development build for the other checks and for local preview.
   execFileSync(process.execPath, ['build.mjs'], { cwd: ROOT, stdio: 'pipe' });
+});
+
+test('NFR-06 (R16): every page with its CSS and JS weighs at most 300 KB', () => {
+  const assets = ['css/site.css', 'js/site.js'].reduce((n, f) => n + statSync(join(DIST, f)).size, 0);
+  for (const file of htmlFiles(DIST)) {
+    const total = statSync(file).size + assets;
+    assert.ok(total <= 300 * 1024, `${file}: ${total} bytes`);
+  }
+});
+
+// R1: the gate before upload. Run with RELEASE=1 (npm run check:release); it fails while any "TODO" is left.
+test('NFR-07 (R1): release build succeeds', { skip: !process.env.RELEASE && 'set RELEASE=1 to run the release gate' }, () => {
+  execFileSync(process.execPath, ['build.mjs', '--release'], { cwd: ROOT, stdio: 'pipe' });
 });

@@ -1,0 +1,50 @@
+### R1 release build
+build failed: 24 content value(s) are still "TODO":
+  kk: home.programme
+  kk: education.programme
+exit=0
+
+### R10 TODO on kk pages
+2
+exit=0
+
+### R11 privacy test on empty dist
+ℹ pass 6
+ℹ fail 1
+exit=0
+
+### R17 ID pattern in git history
+0
+exit=1
+
+### R19 javascript: URL accepted by build
+note: 24 content value(s) are "TODO" (allowed in development builds, rejected with --release)
+1
+exit=0
+
+### R18 differing repo URL in one language
+ℹ pass 13
+ℹ fail 0
+exit=0
+
+### R21 hreflang
+<link rel="alternate" hreflang="kk" href="../kk/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="x-default" href="../index.html">
+exit=0
+
+### R22 docs drift
+       0
+90:- **Navigation:** header menu with `aria-current="page"` on the current item; on screens below 760 px the menu collapses behind a button with `aria-expanded`. Without JavaScript the menu is simply shown open.
+3
+exit=0
+
+### R20 mailto encoding
+101:    var href = 'mailto:' + encodeURIComponent(d.to) +
+exit=0
+
+R3 {"sel":"EngEnglish","outline":"rgb(255, 255, 255)","offset":"0px","bg":"rgb(12, 90, 83)","focusVisible":false}
+R9 eval with scripts disabled -> [328,116]
+R3 focus b8380a on accent 0c5a53: 1.39
+white on accent: 8.07

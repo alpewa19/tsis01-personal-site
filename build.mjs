@@ -59,6 +59,27 @@ function checkKeys(all) {
   return flat;
 }
 
+// R18: values that are not translated (links, e-mail, photo) must be identical in all languages.
+// R19: every link that comes from content must be https:// (no javascript:, data: or http:).
+const SAME_EVERYWHERE = /(^|\.)(githubUrl|repo|demo|email|photo|name)$/;
+const URL_KEY = /(Url|\.repo|\.demo)$/;
+function checkInvariants(flat) {
+  const problems = [];
+  for (const key of Object.keys(flat.en)) {
+    if (SAME_EVERYWHERE.test(key) && !/^(courses|lang|site\.name)/.test(key)) {
+      const values = new Set(LANGS.map((l) => flat[l][key]));
+      if (values.size !== 1) problems.push(`"${key}" differs between languages: ${[...values].join(' | ')}`);
+    }
+    if (URL_KEY.test(key)) {
+      for (const l of LANGS) {
+        const v = flat[l][key];
+        if (v && !v.startsWith('https://')) problems.push(`"${key}" in ${l} is not an https:// link: ${v}`);
+      }
+    }
+  }
+  if (problems.length) fail(`content invariants broken:\n  ${problems.join('\n  ')}`);
+}
+
 function checkTodos(flat) {
   const todos = [];
   for (const lang of LANGS) {
@@ -85,6 +106,7 @@ function copyDir(from, to) {
 
 const all = loadContent();
 const flat = checkKeys(all);
+checkInvariants(flat);
 const todoCount = checkTodos(flat);
 
 rmSync(DIST, { recursive: true, force: true });

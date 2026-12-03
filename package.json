@@ -11,8 +11,9 @@
   "scripts": {
     "build": "node build.mjs",
     "build:release": "node build.mjs --release",
-    "test": "node --test tests/",
-    "test:browser": "node --test --test-concurrency=1 tests-browser/"
+    "test": "node build.mjs && node --test --test-concurrency=1 tests/",
+    "test:browser": "node --test --test-concurrency=1 tests-browser/",
+    "check:release": "RELEASE=1 npm test"
   },
   "devDependencies": {
     "axe-core": "4.14.1"

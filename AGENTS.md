@@ -20,8 +20,11 @@ Personal website of Ruslan Alpenov (KBTU, Software Engineering TSIS #01). Static
 | `src/css/site.css`, `src/js/site.js` | Styles, mobile menu, contact form |
 | `build.mjs` | Builds `dist/` |
 | `public/` | Copied as-is into `dist/` (`.htaccess`, favicon) |
-| `tests/` | `node --test` suites; browser tests use headless Chrome |
-| `docs/` | Requirements, inventory, design, UML, traceability, review, AI log |
+| `tests/` | static `node --test` suites (build, privacy) |
+| `tests-browser/` | headless-Chrome tests TC-01..TC-14 (set `BASE_URL` to test the live site) |
+| `tools/` | headless-Chrome driver, PDF printer |
+| `src/render.mjs` | language and page lists, escaping, content lookup |
+| `docs/` | Requirements, inventory, design, UML, traceability (06), review decisions (07), AI log |
 
 ## Commands
 
@@ -29,6 +32,7 @@ Personal website of Ruslan Alpenov (KBTU, Software Engineering TSIS #01). Static
 npm run build      # content + templates -> dist/
 npm test           # static tests over dist/
 npm run test:browser   # headless Chrome tests (needs Google Chrome)
+npm run check:release  # release gate: fails while any content value is "TODO"
 ```
 
 ## Requirement IDs

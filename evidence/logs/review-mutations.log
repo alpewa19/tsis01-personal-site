@@ -1,0 +1,11 @@
+## baseline after fixes
+   TC-10 PASS 
+   TC-11 PASS 
+## mutation R3: remove the white focus ring rule
+   TC-10 FAIL current-language focus ring: {"focused":true,"outline":"rgb(184, 56, 10)","bg":"rgb(12, 90, 83)","ratio":1.39}
+## mutation R9: hide .site-nav
+   TC-11 FAIL kk: js-class false, nav height 0, main text 106; ru: js-class false, nav height 0, main text 123; en: js-class false, nav height 0, main text 116
+## mutation R13: always English
+   TC-13 FAIL ru-RU (navigator.languages ru-RU) -> /en/index.html; kk-KZ (navigator.languages kk-KZ) -> /en/index.html
+## restored
+   TC-13 PASS ru-RU -> /ru/, kk-KZ -> /kk/, de-DE -> /en/

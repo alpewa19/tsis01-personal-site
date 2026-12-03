@@ -81,16 +81,12 @@ function education(c) {
     </div>`;
 }
 
-function list(items) {
-  return items.map((item) => `<li>${text(item)}</li>`).join('\n          ');
-}
-
 function courses(c) {
   const { t, raw } = binder(c);
   const group = (id, heading, key) => `<section class="course-group" aria-labelledby="${id}">
         <h2 id="${id}">${t(heading)}</h2>
         <ul class="course-list">
-          ${list(raw(key))}
+          ${raw(key).map((item) => `<li><div><span class="course-list__name">${text(item.name)}</span> <span class="course-list__desc">${text(item.desc)}</span></div></li>`).join('\n          ')}
         </ul>
       </section>`;
   return `    ${pageHead(t, 'courses.heading')}

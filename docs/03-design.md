@@ -23,7 +23,7 @@ Every page links to every other page through the header menu, and to the same pa
 
 ## 2. Wireframes
 
-Low-fidelity, ASCII. Source in this file; PNG renders are in `docs/wireframes/`.
+Low-fidelity, ASCII, kept in this file so they stay editable next to the design text. Screenshots of the built pages at the same widths are in `evidence/screenshots/`.
 
 **Desktop (1280 px)**
 
@@ -87,8 +87,9 @@ public/.htaccess   public/404.html (generated)      hosting config
 dist/                                               the only folder uploaded to htdocs
 ```
 
-- **Navigation:** header menu with `aria-current="page"` on the current item; on screens below 760 px the menu collapses behind a button with `aria-expanded`. Without JavaScript the menu is simply shown open.
+- **Navigation:** header menu with `aria-current="page"` on the current item; on screens below 768 px the menu collapses behind a button with `aria-expanded`. Without JavaScript the menu is simply shown open.
 - **Language switching:** each page has three static URLs (`/kk/x.html`, `/ru/x.html`, `/en/x.html`). The switcher is three plain links to the same page in the other languages, plus `<link rel="alternate" hreflang>` in `<head>`. The root `index.html` picks a language from `navigator.languages` and also shows three links for visitors without JavaScript.
+- **Hosting limitation (review R5):** InfinityFree puts a JavaScript anti-bot check in front of every page. On the live site a visitor without JavaScript stops at that check, so "works without JS" (D1, TC-11) is true for the site's own code and for local hosting only.
 - **Storage:** no database. Content is versioned JSON in git. The visitor's last language is not stored (no cookies); the URL is the state.
 - **Contact:** client-side validation, then `mailto:` with an encoded subject and body. No server code.
 

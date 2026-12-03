@@ -176,6 +176,8 @@ mark.todo {
 .lang-switch a:hover { background: var(--accent-soft); }
 .lang-switch a[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
 .lang-switch a:focus-visible { outline-offset: -3px; }
+/* R3: the orange ring is 1.39:1 on the accent background; use white there (8.07:1). */
+.lang-switch a[aria-current="true"]:focus-visible { outline-color: var(--on-accent); }
 
 /* ---------- Common blocks ---------- */
 
@@ -276,6 +278,8 @@ mark.todo {
   font-size: .85rem;
   color: var(--accent);
 }
+.course-list__name { display: block; font-weight: 600; }
+.course-list__desc { display: block; color: var(--muted); font-size: .95rem; margin-top: .15rem; }
 
 /* ---------- Projects ---------- */
 

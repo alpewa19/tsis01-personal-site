@@ -98,7 +98,7 @@ function setupContactForm() {
     }
 
     var body = result.message + '\n\n' + d.bodyFrom + ': ' + result.name + ' <' + result.email + '>';
-    var href = 'mailto:' + encodeURIComponent(d.to) +
+    var href = 'mailto:' + d.to + // R20: own fixed address, not percent-encoded
       '?subject=' + encodeURIComponent(d.subject) +
       '&body=' + encodeURIComponent(body);
 

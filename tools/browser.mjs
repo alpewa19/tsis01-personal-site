@@ -4,10 +4,16 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+// R22: CHROME_PATH overrides the per-platform default.
+const CHROME = process.env.CHROME_PATH ?? {
+  darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  linux: '/usr/bin/google-chrome',
+  win32: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+}[process.platform]
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function launch(port = 9333) {
+  if (!CHROME || !(await fs.stat(CHROME).catch(() => null))) throw new Error(`Google Chrome not found at "${CHROME}". Set CHROME_PATH.`)
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'site-chrome-'))
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
@@ -17,6 +23,7 @@ export async function launch(port = 9333) {
   for (let i = 0; i < 50; i++) {
     try { targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); break } catch { await sleep(200) }
   }
+  if (!targets) throw new Error('Chrome did not open its DevTools port')
   const pageTarget = targets.find((t) => t.type === 'page')
   const socket = new WebSocket(pageTarget.webSocketDebuggerUrl)
   await new Promise((res, rej) => { socket.onopen = res; socket.onerror = rej })

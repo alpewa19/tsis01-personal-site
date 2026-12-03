@@ -115,17 +115,26 @@ test('TC-03 lang, title, description and hreflang differ per language (NFR-08, A
   assert.deepEqual(problems, [])
 })
 
-test('TC-04 Kazakh pages use Kazakh letters and contain no TODO in release builds (NFR-08, AC-03)', async () => {
+test('TC-04 Kazakh pages use Kazakh letters, show no TODO and no untranslated strings (NFR-08, AC-03)', async () => {
   const letters = new Set()
+  const problems = []
   for (const page of PAGES) {
     await b.open(url('kk', page), 80)
-    for (const ch of await b.eval(`document.body.innerText`)) if ('әғқңөұүһіӘҒҚҢӨҰҮҺІ'.includes(ch)) letters.add(ch.toLowerCase())
+    const body = await b.eval(`document.body.innerText`)
+    for (const ch of body) if ('әғқңөұүһіӘҒҚҢӨҰҮҺІ'.includes(ch)) letters.add(ch.toLowerCase())
+    if (/\bTODO\b/.test(body)) problems.push(`kk/${page}: shows TODO`)
   }
-  await b.open(url('kk', 'index'), 300)
-  await b.shot(path.join(SHOTS, 'kk-index-1280.png'), false)
-  const ok = letters.size >= 7
-  record('TC-04', 'Kazakh letters', ok, `letters seen: ${[...letters].join(' ')}`)
-  assert.ok(ok, [...letters].join(''))
+  // R10: Latin words left on Kazakh pages are untranslated, unless they are names of products, tools or repositories.
+  const NAMES = new Set(['AAA', 'ADS_Labs', 'C++', 'CS50P', 'CSS', 'Campus', 'GitHub', 'HSL', 'HTML', 'InfinityFree', 'JavaScript', 'Node-RED', 'NumPy', 'Python', 'Smart', 'UML', 'club-gear-desk-a6', 'color_palette_explorer', 'cs50p-prediction-checker', 'kk', 'pytest', 'smart-campus-practice-12'])
+  const values = []
+  const walk = (o) => (typeof o === 'object' ? Object.values(o).forEach(walk) : values.push(String(o)))
+  walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'kk.json'), 'utf8')))
+  for (const v of values.filter((v) => !v.startsWith('http') && v !== 'TODO')) {
+    for (const w of v.match(/[A-Za-z][A-Za-z0-9+_-]*[A-Za-z0-9+_]|[A-Za-z]{1,2}/g) ?? []) if (!NAMES.has(w)) problems.push(`kk text has Latin word "${w}" in: ${v.slice(0, 50)}`)
+  }
+  if (letters.size < 7) problems.push(`only ${letters.size} Kazakh letters`)
+  record('TC-04', 'Kazakh letters and translation completeness', problems.length === 0, `letters seen: ${[...letters].join(' ')}; ${problems.join('; ')}`)
+  assert.deepEqual(problems, [])
 })
 
 test('TC-05 no horizontal scroll at 375, 768 and 1280 px on all 21 pages (NFR-01, AC-07)', async () => {
@@ -136,6 +145,13 @@ test('TC-05 no horizontal scroll at 375, 768 and 1280 px on all 21 pages (NFR-01
       await b.open(url(lang, page), 60)
       const sw = await b.eval(`document.documentElement.scrollWidth`)
       if (sw > w) problems.push(`${lang}/${page}@${w}: scrollWidth ${sw}`)
+    }
+    // R12 / AC-01: name, programme and university are visible without scrolling.
+    for (const lang of LANGS) {
+      await b.open(url(lang, 'index'), 60)
+      await b.eval(`Promise.all(document.getAnimations().map(a => a.finished))`)
+      const below = await b.eval(`[...document.querySelectorAll('h1, .facts dd, dl dd')].slice(0, 3).filter(e => e.getBoundingClientRect().bottom > innerHeight).map(e => e.textContent.trim().slice(0, 30))`)
+      if (below.length) problems.push(`${lang}/index@${w}: below the fold: ${below.join(', ')}`)
     }
     await b.open(url('en', 'index'), 400)
     await b.shot(path.join(SHOTS, `en-index-${w}.png`))
@@ -173,7 +189,12 @@ test('TC-07 all internal links, scripts, styles and images return 200; external 
   }
   const broken = []
   for (const u of internal) { const s = await statusOf(u); if (s !== 200) broken.push(`${u} -> ${s}`) }
-  record('TC-07', 'link check', broken.length === 0, `${internal.size} internal checked; external: ${[...external].join(' ')}${broken.length ? '; broken: ' + broken.join(', ') : ''}`)
+  // R8 / AC-04: external project links must answer 200 (checked from Node, CORS blocks it in the page).
+  for (const u of external) {
+    const s = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'site-link-check' } }).then((r) => r.status).catch((e) => e.message)
+    if (s !== 200) broken.push(`${u} -> ${s}`)
+  }
+  record('TC-07', 'link check', broken.length === 0, `${internal.size} internal and ${external.size} external checked${broken.length ? '; broken: ' + broken.join(', ') : ''}`)
   assert.deepEqual(broken, [])
 })
 
@@ -192,17 +213,21 @@ test('TC-08 contact form: errors in the page language, valid input builds a mail
     if (lang === 'kk') await b.shot(path.join(SHOTS, 'kk-contact-errors.png'), false)
   }
   if (new Set(Object.values(seen)).size !== 3) problems.push(`error text not translated: ${JSON.stringify(seen)}`)
-  // Valid input: capture the mailto URL instead of leaving the page.
-  await b.open(url('en', 'contact'), 150)
-  const to = await b.eval(`document.querySelector('.contact-form').dataset.to`)
-  await b.eval(`document.getElementById('cf-name').value = 'Aru'; document.getElementById('cf-email').value = 'aru@example.com'; document.getElementById('cf-message').value = 'Hi & welcome?'; document.querySelector('.contact-form [type=submit]').click()`)
-  await b.sleep(300)
-  const href = await b.eval(`document.querySelector('.contact-form').dataset.lastHref ?? ''`)
-  if (!href.startsWith('mailto:') || !href.includes(encodeURIComponent('Hi & welcome?')) || !href.includes('subject=')) problems.push(`mailto: ${href}`)
-  const status = await b.eval(`document.querySelector('.form-status').textContent`)
-  const okStatus = /nothing|stored|saved|mail/i.test(status)
-  if (!okStatus) problems.push(`success text: ${status}`)
-  record('TC-08', 'contact form', problems.length === 0, `recipient: ${to}; mailto: ${href.slice(0, 80)}; success: ${status}; ${problems.join('; ')}`)
+  // R14: valid input in every language builds a mailto link to the configured address and shows that language's success text.
+  let to = '', href = '', status = ''
+  for (const lang of LANGS) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${lang}.json`), 'utf8')).contact
+    await b.open(url(lang, 'contact'), 150)
+    to = await b.eval(`document.querySelector('.contact-form').dataset.to`)
+    await b.eval(`document.getElementById('cf-name').value = 'Aru'; document.getElementById('cf-email').value = 'aru@example.com'; document.getElementById('cf-message').value = 'Hi & welcome?'; document.querySelector('.contact-form [type=submit]').click()`)
+    await b.sleep(300)
+    href = await b.eval(`document.querySelector('.contact-form').dataset.lastHref ?? ''`)
+    status = await b.eval(`document.querySelector('.form-status').textContent`)
+    if (!href.startsWith(`mailto:${c.email}?`) || !href.includes(encodeURIComponent('Hi & welcome?'))) problems.push(`${lang} mailto: ${href.slice(0, 60)}`)
+    if (c.email === 'TODO' || !c.email.includes('@')) problems.push(`${lang}: contact address not configured (${c.email})`)
+    if (status !== c.success) problems.push(`${lang} success text: ${status}`)
+  }
+  record('TC-08', 'contact form', problems.length === 0, `recipient: ${to}; mailto: ${href.slice(0, 80)}; ${problems.join('; ')}`)
   assert.deepEqual(problems, [])
 })
 
@@ -242,6 +267,16 @@ test('TC-10 keyboard: first Tab focuses a visible skip link that moves focus to 
     const target = await b.eval(`document.activeElement.id || document.activeElement.tagName`)
     if (!/main|content/i.test(target)) problems.push(`${lang}: after Enter focus on ${target}`)
   }
+  // R3: the focus ring on the current-language link (accent background) must reach 3:1 (WCAG 1.4.11).
+  await b.open(url('en', 'index'), 100)
+  for (let i = 0; i < 40; i++) {
+    await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+    await b.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+    if (await b.eval(`document.activeElement.matches('.lang-switch a[aria-current]')`)) break
+  }
+  const ring = await b.eval(`(() => { const s = getComputedStyle(document.activeElement); const L = (c) => { const v = c.match(/\\d+(\\.\\d+)?/g).slice(0, 3).map(Number).map((x) => x / 255).map((x) => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] }; const [a, z] = [L(s.outlineColor), L(s.backgroundColor)].sort((x, y) => x - y); return { focused: document.activeElement.matches('.lang-switch a[aria-current]'), outline: s.outlineColor, bg: s.backgroundColor, ratio: +((z + 0.05) / (a + 0.05)).toFixed(2) } })()`)
+  if (!ring.focused || ring.ratio < 3) problems.push(`current-language focus ring: ${JSON.stringify(ring)}`)
+  await b.shot(path.join(SHOTS, 'en-lang-focus.png'), false)
   record('TC-10', 'keyboard and skip link', problems.length === 0, problems.join('; '))
   assert.deepEqual(problems, [])
 })
@@ -252,11 +287,9 @@ test('TC-11 without JavaScript the menu is visible and every page still has its 
   const problems = []
   for (const lang of LANGS) {
     await b.open(url(lang, 'education'), 100)
-    const m = await b.eval(`[document.getElementById('site-nav').offsetHeight > 0, document.querySelector('main').innerText.trim().length]`).catch(() => null)
-    if (!m) { // eval is blocked too when scripts are disabled; read via DOM snapshot instead
-      const { root } = await b.send('DOM.getDocument', { depth: -1 })
-      if (!root) problems.push(`${lang}: no DOM`)
-    } else if (!m[0] || m[1] < 20) problems.push(`${lang}: ${m}`)
+    // R9: DevTools Runtime.evaluate still works when page scripts are disabled (verified), so no fallback branch.
+    const m = await b.eval(`[document.documentElement.classList.contains('js'), document.getElementById('site-nav').offsetHeight, document.querySelector('main').innerText.trim().length]`)
+    if (m[0] || !m[1] || m[2] < 20) problems.push(`${lang}: js-class ${m[0]}, nav height ${m[1]}, main text ${m[2]}`)
   }
   await b.open(url('kk', 'index'), 200)
   await b.shot(path.join(SHOTS, 'kk-index-nojs-375.png'), false)
@@ -276,13 +309,19 @@ test('TC-12 unknown URL shows the 404 page with links to the three home pages (F
   assert.ok(ok, `status ${s}; links ${links}`)
 })
 
-test('TC-13 root URL picks a language and offers all three (FR-11)', async () => {
-  await b.send('Emulation.setLocaleOverride', { locale: 'ru-RU' }).catch(() => {})
-  await b.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 Chrome/140 test', acceptLanguage: 'ru-RU,ru' })
-  await b.open(`${base}/`, 500)
-  const landed = await b.eval(`location.pathname`)
-  record('TC-13', 'root redirect', /^\/(kk|ru|en)\//.test(landed), `landed on ${landed}`)
-  assert.match(landed, /^\/(kk|ru|en)\//)
+test('TC-13 root URL picks the browser language, English for anything else (FR-11)', async () => {
+  // R13: check the choice itself, not just "some language".
+  const cases = [['ru-RU', '/ru/'], ['kk-KZ', '/kk/'], ['de-DE', '/en/']]
+  const problems = []
+  for (const [locale, expect] of cases) {
+    await b.send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Macintosh) Chrome/140 Safari/537.36', acceptLanguage: locale })
+    await b.open(`${base}/`, 500)
+    const [landed, langs] = await b.eval(`[location.pathname, navigator.languages.join(',')]`)
+    if (!landed.startsWith(expect)) problems.push(`${locale} (navigator.languages ${langs}) -> ${landed}`)
+  }
+  await b.send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Macintosh) Chrome/140 Safari/537.36', acceptLanguage: 'en-US' })
+  record('TC-13', 'root redirect', problems.length === 0, problems.join('; ') || cases.map((c) => c.join(' -> ')).join(', '))
+  assert.deepEqual(problems, [])
 })
 
 test('TC-14 reduced motion turns animations off (NFR-03)', async () => {
