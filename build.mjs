@@ -59,10 +59,12 @@ function checkKeys(all) {
   return flat;
 }
 
-// R18: values that are not translated (links, e-mail, photo) must be identical in all languages.
+// R18: values that are not translated (links, photo) must be identical in all languages.
 // R19: every link that comes from content must be https:// (no javascript:, data: or http:).
-const SAME_EVERYWHERE = /(^|\.)(githubUrl|repo|demo|email|photo|name)$/;
+//      Profile links (site.*Url) are required; an empty project repo or demo means "no button".
+const SAME_EVERYWHERE = /(^|\.)(githubUrl|linkedinUrl|repo|demo|photo|name)$/;
 const URL_KEY = /(Url|\.repo|\.demo)$/;
+const REQUIRED_URL_KEY = /Url$/;
 function checkInvariants(flat) {
   const problems = [];
   for (const key of Object.keys(flat.en)) {
@@ -73,7 +75,7 @@ function checkInvariants(flat) {
     if (URL_KEY.test(key)) {
       for (const l of LANGS) {
         const v = flat[l][key];
-        if (v && !v.startsWith('https://')) problems.push(`"${key}" in ${l} is not an https:// link: ${v}`);
+        if ((v || REQUIRED_URL_KEY.test(key)) && !v.startsWith('https://')) problems.push(`"${key}" in ${l} is not an https:// link: ${v}`);
       }
     }
   }

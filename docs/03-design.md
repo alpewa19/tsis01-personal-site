@@ -13,7 +13,7 @@ flowchart TD
     home --> hobbies["hobbies.html"]
     home --> projects["projects.html"]
     home --> plans["plans.html"]
-    home --> contact["contact.html<br>form + privacy"]
+    home --> contact["contact.html<br>links + privacy"]
   end
   en --> home
   e404["/404.html<br>three languages"]
@@ -91,7 +91,7 @@ dist/                                               the only folder uploaded to 
 - **Language switching:** each page has three static URLs (`/kk/x.html`, `/ru/x.html`, `/en/x.html`). The switcher is three plain links to the same page in the other languages, plus `<link rel="alternate" hreflang>` in `<head>`. The root `index.html` picks a language from `navigator.languages` and also shows three links for visitors without JavaScript.
 - **Hosting limitation (review R5):** InfinityFree puts a JavaScript anti-bot check in front of every page. On the live site a visitor without JavaScript stops at that check, so "works without JS" (D1, TC-11) is true for the site's own code and for local hosting only.
 - **Storage:** no database. Content is versioned JSON in git. The visitor's last language is not stored (no cookies); the URL is the state.
-- **Contact:** client-side validation, then `mailto:` with an encoded subject and body. No server code.
+- **Contact:** links to GitHub and LinkedIn only. The owner decided not to publish an e-mail address (FR-09 dropped on 3 Dec), so there is no form and no server code.
 
 Diagrams (editable PlantUML):
 - `docs/uml/sequence-language-switch.puml`: sequence diagram, visitor switches language.
@@ -103,7 +103,7 @@ Diagrams (editable PlantUML):
 |---|---|---|---|---|
 | D1 | One static HTML file per page per language, built from JSON | (a) one page set, text swapped by JS; (b) PHP that picks the language | Correct `lang`, `<title>` and meta per language; works without JS; every language has a shareable URL; no server code to secure | 21 HTML files instead of 7; a build step is needed before upload |
 | D2 | No login | PHP + MySQL sessions on InfinityFree | The brief makes login optional and gives no credit for cosmetic login; real auth means password storage and session handling to defend; nothing on the site is private | No private area; private photos simply are not published |
-| D3 | Contact via validated form + `mailto:` | Formspree or similar; PHP `mail()` | `mail()` is disabled on the free plan; a form service would send visitor data to a third party | Visitor needs a mail app; the site cannot confirm delivery |
+| D3 | Contact via GitHub and LinkedIn links (changed 3 Dec; first version: validated form + `mailto:`) | Formspree or similar; PHP `mail()`; `mailto:` form | `mail()` is disabled on the free plan; a form service would send visitor data to a third party; a `mailto:` form needs a published address, which the owner decided against | Visitors need a GitHub or LinkedIn account to write; no form to test |
 | D4 | Own CSS, system fonts, inline SVG icons | Bootstrap / Tailwind, Google Fonts, icon packs | Small site; no licence chain; design is clearly original (the brief fails both students on similar sites); no third-party requests | More hand-written CSS |
 | D5 | Build with Node.js locally, upload only `dist/` | Write 21 files by hand | Text in one place (NFR-07); missing translations fail the build | Node is needed on the author's machine (not on the server) |
 

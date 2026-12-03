@@ -13,7 +13,6 @@
   --warm: #c9622c;          /* decoration only, never text */
   --focus: #b8380a;         /* 4.9:1 on --bg, outline only */
   --todo-bg: #fde68a;
-  --error: #a3231b;         /* 6.6:1 on white */
   --radius: 14px;
   --gap: 1rem;
   --max: 72rem;
@@ -300,32 +299,46 @@ mark.todo {
 .project__meta dd { margin: 0; }
 .project__links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 
-/* ---------- Contact ---------- */
+/* ---------- Hobbies ---------- */
 
-.contact-grid { display: grid; gap: var(--gap); }
-.contact-side { display: grid; gap: var(--gap); align-content: start; }
-.field { margin-bottom: 1rem; }
-.field label { display: block; font-weight: 600; margin-bottom: .3rem; }
-.field input,
-.field textarea {
-  width: 100%;
-  padding: .65rem .75rem;
-  font: inherit;
-  color: var(--text);
+.hobbies-layout { display: grid; gap: 1.5rem; align-items: start; }
+.plain-list { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.plain-list li::marker { color: var(--accent); }
+.activities-section > h2 { color: var(--accent); font-size: 1.1rem; }
+.activities { list-style: none; display: grid; gap: .75rem; }
+.activity {
+  padding: 1rem 1.1rem;
   background: var(--surface);
-  border: 2px solid #8a948f;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
   border-radius: 10px;
 }
-.field textarea { resize: vertical; min-height: 9rem; }
-.field input:focus-visible,
-.field textarea:focus-visible { border-color: var(--accent); }
-.field [aria-invalid="true"] { border-color: var(--error); }
-.field__error { margin: .3rem 0 0; color: var(--error); font-weight: 600; font-size: .95rem; }
-.form-note { color: var(--muted); font-size: .95rem; }
-.form-status { margin: 1rem 0 0; font-weight: 600; }
-.form-status:empty { display: none; }
-.form-status.is-error { color: var(--error); }
-.form-status.is-ok { color: var(--accent); }
+.activity__title { font-size: 1.05rem; margin-bottom: .3rem; }
+.activity__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .6rem;
+  margin-bottom: .4rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+/* Separator between place and period is a drawn dot, so it only exists when both parts do. */
+.activity__meta span + span::before {
+  content: "";
+  display: inline-block;
+  width: .3rem;
+  height: .3rem;
+  margin-right: .6rem;
+  border-radius: 50%;
+  background: var(--warm);
+  vertical-align: middle;
+}
+.activity__text { margin: 0; }
+
+/* ---------- Contact ---------- */
+
+.contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
 
 /* ---------- Footer ---------- */
 
@@ -411,7 +424,7 @@ mark.todo {
   .projects { grid-template-columns: repeat(2, 1fr); }
   .course-groups { grid-template-columns: repeat(2, 1fr); }
   .course-group:first-child { grid-row: span 2; }
-  .contact-grid { grid-template-columns: 3fr 2fr; }
+  .hobbies-layout { grid-template-columns: 2fr 3fr; }
   .site-footer__inner { padding: 1.25rem 1.5rem; }
 }
 

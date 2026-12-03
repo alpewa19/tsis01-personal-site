@@ -99,16 +99,32 @@ function courses(c) {
 }
 
 function hobbies(c) {
-  const { t } = binder(c);
+  const { t, raw } = binder(c);
+  const hobbyItems = raw('hobbies.hobbies').map((h) => `<li>${text(h)}</li>`).join('\n          ');
+  // place and period are optional: render only the parts that have a value, so no empty tags or separators are left.
+  const activities = raw('hobbies.activities').map((item) => {
+    const meta = [item.place, item.period].filter((v) => v !== '').map((v) => `<span>${text(v)}</span>`).join('');
+    return [
+      `<li class="activity">`,
+      `  <h3 class="activity__title">${text(item.title)}</h3>`,
+      meta && `  <p class="activity__meta">${meta}</p>`,
+      `  <p class="activity__text">${text(item.text)}</p>`,
+      `</li>`,
+    ].filter(Boolean).join('\n          ');
+  }).join('\n          ');
   return `    ${pageHead(t, 'hobbies.heading')}
-    <div class="panels reveal">
+    <div class="hobbies-layout reveal">
       <section class="panel" aria-labelledby="hobbies-title">
         <h2 id="hobbies-title">${t('hobbies.hobbiesHeading')}</h2>
-        <p>${t('hobbies.hobbies')}</p>
+        <ul class="plain-list">
+          ${hobbyItems}
+        </ul>
       </section>
-      <section class="panel" aria-labelledby="achievements-title">
-        <h2 id="achievements-title">${t('hobbies.achievementsHeading')}</h2>
-        <p>${t('hobbies.achievements')}</p>
+      <section class="activities-section" aria-labelledby="activities-title">
+        <h2 id="activities-title">${t('hobbies.achievementsHeading')}</h2>
+        <ul class="activities">
+          ${activities}
+        </ul>
       </section>
     </div>`;
 }
@@ -117,9 +133,13 @@ function projects(c) {
   const { t, raw } = binder(c);
   const items = raw('projects.items').map((p, i) => {
     const id = `project-${i + 1}`;
-    const demo = p.demo
-      ? `<a class="button" href="${attr(p.demo)}">${t('projects.demoLink')} ${extIcon}</a>`
-      : '';
+    // An empty repo means a private repository, an empty demo means no live version: no button for either.
+    // The first button shown is the primary one.
+    const links = [
+      p.repo ? [p.repo, 'projects.repoLink'] : null,
+      p.demo ? [p.demo, 'projects.demoLink'] : null,
+    ].filter(Boolean).map(([href, key], n) =>
+      `<a class="button${n === 0 ? ' button--primary' : ''}" href="${attr(href)}">${t(key)} ${extIcon}</a>`).join('\n              ');
     return `<li>
           <article class="project" aria-labelledby="${id}">
             <h2 id="${id}" class="project__name">${text(p.name)}</h2>
@@ -128,10 +148,9 @@ function projects(c) {
               <div><dt>${t('projects.stackLabel')}</dt><dd>${text(p.stack)}</dd></div>
               <div><dt>${t('projects.roleLabel')}</dt><dd>${text(p.role)}</dd></div>
             </dl>
-            <p class="project__links">
-              <a class="button button--primary" href="${attr(p.repo)}">${t('projects.repoLink')} ${extIcon}</a>
-              ${demo}
-            </p>
+            ${links ? `<p class="project__links">
+              ${links}
+            </p>` : ''}
           </article>
         </li>`;
   }).join('\n        ');
@@ -157,46 +176,23 @@ function plans(c) {
     </div>`;
 }
 
+// FR-07 (changed 3 Dec): links only, no e-mail address and no form (FR-09 dropped by the owner).
 function contact(c) {
   const { t, a } = binder(c);
-  const field = (id, labelKey, control) => `<div class="field">
-          <label for="${id}">${t(labelKey)}</label>
-          ${control}
-          <p class="field__error" id="${id}-error" hidden></p>
-        </div>`;
   return `    ${pageHead(t, 'contact.heading')}
     <p class="page-intro reveal">${t('contact.intro')}</p>
-    <div class="contact-grid reveal">
-      <section class="panel" aria-labelledby="form-title">
-        <h2 id="form-title">${t('contact.formHeading')}</h2>
-        <form class="contact-form" action="mailto:${a('contact.email')}" method="post" enctype="text/plain"
-          data-to="${a('contact.email')}"
-          data-subject="${a('contact.subject')}"
-          data-body-from="${a('contact.bodyFrom')}"
-          data-error-name="${a('contact.errorName')}"
-          data-error-email-empty="${a('contact.errorEmailEmpty')}"
-          data-error-email-invalid="${a('contact.errorEmailInvalid')}"
-          data-error-message="${a('contact.errorMessage')}"
-          data-error-summary="${a('contact.errorSummary')}"
-          data-success="${a('contact.success')}">
-          ${field('cf-name', 'contact.nameLabel', `<input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-error">`)}
-          ${field('cf-email', 'contact.emailLabel', `<input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-error">`)}
-          ${field('cf-message', 'contact.messageLabel', `<textarea id="cf-message" name="message" rows="6" required maxlength="2000" aria-describedby="cf-message-error"></textarea>`)}
-          <p class="form-note">${t('contact.formNote')}</p>
-          <button class="button button--primary" type="submit">${t('contact.submit')}</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+    <div class="panels reveal">
+      <section class="panel" aria-labelledby="links-title">
+        <h2 id="links-title">${t('contact.linksHeading')}</h2>
+        <ul class="contact-links">
+          <li><a class="button button--primary" href="${a('site.githubUrl')}" rel="me">${t('contact.githubText')} ${extIcon}</a></li>
+          <li><a class="button button--primary" href="${a('site.linkedinUrl')}" rel="me">${t('contact.linkedinText')} ${extIcon}</a></li>
+        </ul>
       </section>
-      <div class="contact-side">
-        <section class="panel" aria-labelledby="links-title">
-          <h2 id="links-title">${t('contact.linksHeading')}</h2>
-          <p><a class="button" href="${a('site.githubUrl')}" rel="me">${t('contact.githubText')} ${extIcon}</a></p>
-        </section>
-        <section class="panel panel--note" id="privacy" aria-labelledby="privacy-title">
-          <h2 id="privacy-title">${t('contact.privacyHeading')}</h2>
-          <p>${t('contact.privacy')}</p>
-        </section>
-      </div>
+      <section class="panel panel--note" id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">${t('contact.privacyHeading')}</h2>
+        <p>${t('contact.privacy')}</p>
+      </section>
     </div>`;
 }
 

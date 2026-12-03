@@ -125,7 +125,9 @@ test('TC-04 Kazakh pages use Kazakh letters, show no TODO and no untranslated st
     if (/\bTODO\b/.test(body)) problems.push(`kk/${page}: shows TODO`)
   }
   // R10: Latin words left on Kazakh pages are untranslated, unless they are names of products, tools or repositories.
-  const NAMES = new Set(['AAA', 'ADS_Labs', 'C++', 'CS50P', 'CSS', 'Campus', 'GitHub', 'HSL', 'HTML', 'InfinityFree', 'JavaScript', 'Node-RED', 'NumPy', 'Python', 'Smart', 'UML', 'club-gear-desk-a6', 'color_palette_explorer', 'cs50p-prediction-checker', 'kk', 'pytest', 'smart-campus-practice-12'])
+  // 3 Dec: the owner's CV facts added these names (products, tools, organisations, the "til.lab" and "Next.js"/"Node.js" parts, the B2 language level).
+  const NAMES = new Set(['AAA', 'ADS_Labs', 'C++', 'CS50P', 'CSS', 'Campus', 'GitHub', 'HSL', 'HTML', 'InfinityFree', 'JavaScript', 'Node-RED', 'NumPy', 'Python', 'Smart', 'UML', 'club-gear-desk-a6', 'color_palette_explorer', 'cs50p-prediction-checker', 'kk', 'pytest', 'smart-campus-practice-12',
+    'Academy', 'B2', 'Docker', 'EPAM', 'Fizmat', 'Intellect', 'LinkedIn', 'Next', 'Node', 'Orda', 'Proryv', 'React', 'Supabase', 'Tech', 'Tillab', 'TypeScript', 'js', 'lab', 'til'])
   const values = []
   const walk = (o) => (typeof o === 'object' ? Object.values(o).forEach(walk) : values.push(String(o)))
   walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'kk.json'), 'utf8')))
@@ -187,47 +189,53 @@ test('TC-07 all internal links, scripts, styles and images return 200; external 
     const refs = await b.eval(`[...document.querySelectorAll('a[href], link[href], script[src], img[src]')].map(e => e.href || e.src)`)
     for (const r of refs) (r.startsWith(base) ? internal : r.startsWith('http') ? external : null)?.add(r.split('#')[0])
   }
-  const broken = []
+  const broken = [], unverified = []
   for (const u of internal) { const s = await statusOf(u); if (s !== 200) broken.push(`${u} -> ${s}`) }
   // R8 / AC-04: external project links must answer 200 (checked from Node, CORS blocks it in the page).
   for (const u of external) {
     const s = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'site-link-check' } }).then((r) => r.status).catch((e) => e.message)
-    if (s !== 200) broken.push(`${u} -> ${s}`)
+    // LinkedIn answers every automated request with its own status 999, so the profile link cannot be checked
+    // from a script; it is listed as unverified (check it by hand) instead of being counted as broken.
+    if (s === 999 && new URL(u).hostname === 'www.linkedin.com') unverified.push(`${u} -> 999`)
+    else if (s !== 200) broken.push(`${u} -> ${s}`)
   }
-  record('TC-07', 'link check', broken.length === 0, `${internal.size} internal and ${external.size} external checked${broken.length ? '; broken: ' + broken.join(', ') : ''}`)
+  record('TC-07', 'link check', broken.length === 0, `${internal.size} internal and ${external.size} external checked${unverified.length ? '; unverified (bot-blocked): ' + unverified.join(', ') : ''}${broken.length ? '; broken: ' + broken.join(', ') : ''}`)
   assert.deepEqual(broken, [])
 })
 
-test('TC-08 contact form: errors in the page language, valid input builds a mailto link (FR-09, AC-05, AC-06)', async () => {
+test('TC-08 contact page: GitHub and LinkedIn links, no form, no e-mail, privacy statement visible (FR-07, US-04, AC-05, AC-06)', async () => {
+  // Changed 3 Dec: FR-09 (mailto form) dropped by the owner; the contact method is two profile links.
   const problems = []
-  const seen = {}
   for (const lang of LANGS) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${lang}.json`), 'utf8'))
     await b.open(url(lang, 'contact'), 150)
-    await b.eval(`document.querySelector('.contact-form button[type=submit], .contact-form [type=submit]').click()`)
-    const empty = await b.eval(`({ name: document.getElementById('cf-name-error').textContent, email: document.getElementById('cf-email-error').textContent, msg: document.getElementById('cf-message-error').textContent, invalid: document.querySelectorAll('[aria-invalid=true]').length, focus: document.activeElement.id })`)
-    if (!empty.name || !empty.email || !empty.msg || empty.invalid !== 3 || empty.focus !== 'cf-name') problems.push(`${lang} empty: ${JSON.stringify(empty)}`)
-    seen[lang] = empty.name
-    await b.eval(`document.getElementById('cf-name').value = 'Test'; document.getElementById('cf-email').value = 'not-an-email'; document.getElementById('cf-message').value = 'Hello'; document.querySelector('.contact-form [type=submit]').click()`)
-    const bad = await b.eval(`[document.getElementById('cf-email-error').textContent, document.querySelectorAll('[aria-invalid=true]').length]`)
-    if (!bad[0] || bad[1] !== 1 || bad[0] === empty.email) problems.push(`${lang} invalid email: ${bad}`)
-    if (lang === 'kk') await b.shot(path.join(SHOTS, 'kk-contact-errors.png'), false)
+    await b.eval(`Promise.all(document.getAnimations().map(a => a.finished))`)
+    const m = await b.eval(`(() => {
+      const main = document.querySelector('main')
+      const links = [...main.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), text: a.textContent.trim(), visible: a.offsetWidth > 0 && a.offsetHeight > 0 }))
+      const privacy = document.getElementById('privacy')
+      return {
+        links,
+        forms: document.querySelectorAll('form').length,
+        mailto: document.documentElement.outerHTML.toLowerCase().includes('mailto:'),
+        email: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/.test(document.documentElement.outerHTML),
+        privacyText: privacy ? privacy.innerText : '',
+        privacyVisible: !!privacy && privacy.offsetHeight > 0 && getComputedStyle(privacy).visibility !== 'hidden' && getComputedStyle(privacy).opacity === '1',
+      }
+    })()`)
+    for (const [href, label] of [[c.site.githubUrl, c.contact.githubText], [c.site.linkedinUrl, c.contact.linkedinText]]) {
+      const link = m.links.find((l) => l.href === href)
+      if (!href.startsWith('https://')) problems.push(`${lang}: configured URL is not https: ${href}`)
+      if (!link) problems.push(`${lang}: no link to ${href}`)
+      else if (link.text !== label || !link.visible) problems.push(`${lang}: link ${href} text "${link.text}" visible ${link.visible}`)
+    }
+    if (m.forms !== 0) problems.push(`${lang}: ${m.forms} <form> element(s)`)
+    if (m.mailto) problems.push(`${lang}: mailto: found`)
+    if (m.email) problems.push(`${lang}: e-mail address found`)
+    if (!m.privacyVisible || !m.privacyText.includes(c.contact.privacy)) problems.push(`${lang}: privacy statement not visible`)
+    if (lang === 'kk') await b.shot(path.join(SHOTS, 'kk-contact.png'), false)
   }
-  if (new Set(Object.values(seen)).size !== 3) problems.push(`error text not translated: ${JSON.stringify(seen)}`)
-  // R14: valid input in every language builds a mailto link to the configured address and shows that language's success text.
-  let to = '', href = '', status = ''
-  for (const lang of LANGS) {
-    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${lang}.json`), 'utf8')).contact
-    await b.open(url(lang, 'contact'), 150)
-    to = await b.eval(`document.querySelector('.contact-form').dataset.to`)
-    await b.eval(`document.getElementById('cf-name').value = 'Aru'; document.getElementById('cf-email').value = 'aru@example.com'; document.getElementById('cf-message').value = 'Hi & welcome?'; document.querySelector('.contact-form [type=submit]').click()`)
-    await b.sleep(300)
-    href = await b.eval(`document.querySelector('.contact-form').dataset.lastHref ?? ''`)
-    status = await b.eval(`document.querySelector('.form-status').textContent`)
-    if (!href.startsWith(`mailto:${c.email}?`) || !href.includes(encodeURIComponent('Hi & welcome?'))) problems.push(`${lang} mailto: ${href.slice(0, 60)}`)
-    if (c.email === 'TODO' || !c.email.includes('@')) problems.push(`${lang}: contact address not configured (${c.email})`)
-    if (status !== c.success) problems.push(`${lang} success text: ${status}`)
-  }
-  record('TC-08', 'contact form', problems.length === 0, `recipient: ${to}; mailto: ${href.slice(0, 80)}; ${problems.join('; ')}`)
+  record('TC-08', 'contact page', problems.length === 0, problems.join('; ') || 'GitHub and LinkedIn links, no form, no mailto, privacy visible in kk/ru/en')
   assert.deepEqual(problems, [])
 })
 

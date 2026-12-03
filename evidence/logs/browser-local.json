@@ -1,6 +1,6 @@
 {
   "base": "local dist/",
-  "ranAt": "2026-12-03T12:46:18.693Z",
+  "ranAt": "2026-12-03T13:13:26.483Z",
   "results": [
     {
       "id": "TC-01",
@@ -23,8 +23,8 @@
     {
       "id": "TC-04",
       "name": "Kazakh letters and translation completeness",
-      "pass": false,
-      "detail": "letters seen: і ұ ғ ө ә қ ң ү; kk/index: shows TODO; kk/education: shows TODO; kk/hobbies: shows TODO; kk/plans: shows TODO"
+      "pass": true,
+      "detail": "letters seen: і ұ ғ ө ә қ ң ү; "
     },
     {
       "id": "TC-05",
@@ -41,14 +41,14 @@
     {
       "id": "TC-07",
       "name": "link check",
-      "pass": true,
-      "detail": "25 internal and 8 external checked"
+      "pass": false,
+      "detail": "25 internal and 10 external checked; unverified (bot-blocked): https://www.linkedin.com/in/ruslan-alpenov-42379023b/ -> 999; broken: https://tillab.app/ -> 503"
     },
     {
       "id": "TC-08",
-      "name": "contact form",
-      "pass": false,
-      "detail": "recipient: TODO; mailto: mailto:TODO?subject=Message%20from%20the%20website&body=Hi%20%26%20welcome%3F%0A; kk: contact address not configured (TODO); ru: contact address not configured (TODO); en: contact address not configured (TODO)"
+      "name": "contact page",
+      "pass": true,
+      "detail": "GitHub and LinkedIn links, no form, no mailto, privacy visible in kk/ru/en"
     },
     {
       "id": "TC-09",

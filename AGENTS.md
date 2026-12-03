@@ -17,7 +17,7 @@ Personal website of Ruslan Alpenov (KBTU, Software Engineering TSIS #01). Static
 |---|---|
 | `content/{kk,ru,en}.json` | All text |
 | `src/layout.mjs`, `src/pages.mjs` | Page shell and page bodies (HTML strings, no text) |
-| `src/css/site.css`, `src/js/site.js` | Styles, mobile menu, contact form |
+| `src/css/site.css`, `src/js/site.js` | Styles, mobile menu |
 | `build.mjs` | Builds `dist/` |
 | `public/` | Copied as-is into `dist/` (`.htaccess`, favicon) |
 | `tests/` | static `node --test` suites (build, privacy) |

@@ -69,13 +69,13 @@ test('NFR-05 / NFR-06: no external scripts, styles or images', () => {
   }
 });
 
-test('NFR-04 / AC-11: no e-mail address except the configured contact address, no phone numbers', () => {
-  // R2: the contact form needs one address (FR-07, FR-09); any other address is a leak.
-  const allowed = JSON.parse(readFileSync(join(ROOT, 'content', 'en.json'), 'utf8')).contact.email;
+test('NFR-04 / AC-11: no e-mail address, no mailto: link and no phone number anywhere in dist/', () => {
+  // Owner decision 3 Dec: no e-mail is published (FR-09 dropped), so there is no allowed exception.
   for (const file of htmlFiles(DIST)) {
     const text = readFileSync(file, 'utf8');
-    const emails = [...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]).filter((e) => e !== allowed);
-    assert.deepEqual(emails, [], `${file}: unexpected e-mail address`);
+    const emails = [...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]);
+    assert.deepEqual(emails, [], `${file}: e-mail address found`);
+    assert.doesNotMatch(text, /mailto:/i, `${file}: mailto: link found`);
     assert.doesNotMatch(text, /\+?7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/, `${file}: looks like a phone number`);
   }
 });

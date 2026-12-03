@@ -26,9 +26,9 @@ Written before any site code was generated (tag `baseline`).
 | FR-04 | The site has a Hobbies and achievements page | Must |
 | FR-05 | The site has a Projects page; every link points to a public repository or demo that is safe to publish | Must |
 | FR-06 | The site has a Plans page with academic and career plans | Must |
-| FR-07 | The site has a Contact page with a contact method, professional links and a privacy statement | Must |
+| FR-07 | The site has a Contact page with a contact method, professional links and a privacy statement. **Changed 3 Dec (owner decision):** the contact methods are the GitHub and LinkedIn profile links; no e-mail address is published | Must |
 | FR-08 | Every page is available in Kazakh, Russian and English; the switcher keeps the visitor on the same page | Must |
-| FR-09 | The contact form validates name, email and message in the current language before handing the message to the visitor's mail app; no data is sent to a server | Should |
+| FR-09 | ~~The contact form validates name, email and message in the current language before handing the message to the visitor's mail app; no data is sent to a server~~ **Dropped 3 Dec (owner decision):** the owner does not publish any e-mail address, so there is no form and no `mailto:` link | ~~Should~~ Dropped |
 | FR-10 | An unknown URL shows a 404 page with links back, in all three languages | Should |
 | FR-11 | The root URL `/` sends the visitor to a language version (browser language if kk/ru/en, otherwise English) and still offers all three | Should |
 
@@ -39,7 +39,7 @@ Written before any site code was generated (tag `baseline`).
 | NFR-01 | Responsiveness | No horizontal scroll and readable text at 375, 768 and 1280 px | headless Chrome at three widths |
 | NFR-02 | Usability | Any section is reachable in one click from any page; current page is marked in the menu | navigation test, manual test |
 | NFR-03 | Accessibility | Semantic landmarks, skip link, visible focus, alt text, contrast ≥ 4.5:1, works with keyboard, respects `prefers-reduced-motion` | axe-core, keyboard test, contrast script |
-| NFR-04 | Privacy | No student ID, address, phone, grades or documents anywhere in the site or the public repository | grep test over `dist/` and git history |
+| NFR-04 | Privacy | No student ID, address, phone, grades or documents anywhere in the site or the public repository. Since 3 Dec also no e-mail address and no `mailto:` link in the built site | grep test over `dist/` and git history |
 | NFR-05 | Security | HTTPS only (http redirects), security headers, no secrets in the repo, no third-party scripts | live header check, secret scan |
 | NFR-06 | Performance | Page weight ≤ 300 KB without the photo; no external fonts or CDNs; Lighthouse performance ≥ 90 on desktop | build size check, Lighthouse |
 | NFR-07 | Maintainability | Text lives only in `content/*.json`; templates contain no visible text; one command builds `dist/` | build test fails if a template string is missing in any language |
@@ -57,9 +57,14 @@ Written before any site code was generated (tag `baseline`).
 **US-03** As a recruiter, I want to see real projects with links, so that I can judge Ruslan's skills.
 - AC-04 Given I open Projects, when I read a project card, then it states what was built, the stack and my role, and its link opens a public repository or demo that returns HTTP 200.
 
-**US-04** As a recruiter, I want to contact Ruslan without seeing his private data, so that I can offer an internship.
-- AC-05 Given I fill the contact form with an empty field or an invalid email, when I press Send, then I see an error next to the field in the current language and nothing is sent.
-- AC-06 Given I fill the form correctly, when I press Send, then my mail app opens with the subject and message filled in, and the page says that nothing was stored.
+**US-04** As a recruiter, I want to reach Ruslan through his professional profiles without seeing his private data, so that I can offer an internship.
+- AC-05 Given I open the Contact page in any language, when it loads, then I see a link to his GitHub profile and a link to his LinkedIn profile, labelled in the current language, and each opens the configured `https://` profile URL.
+- AC-06 Given I open the Contact page in any language, then it contains no form, no e-mail address and no `mailto:` link, and the privacy statement is visible.
+
+> **Changed 3 Dec (owner decision, FR-09 dropped).** Previous version, kept for history:
+> US-04 "As a recruiter, I want to contact Ruslan without seeing his private data, so that I can offer an internship."
+> ~~AC-05 Given I fill the contact form with an empty field or an invalid email, when I press Send, then I see an error next to the field in the current language and nothing is sent.~~
+> ~~AC-06 Given I fill the form correctly, when I press Send, then my mail app opens with the subject and message filled in, and the page says that nothing was stored.~~
 
 **US-05** As a phone user, I want the site to fit my screen, so that I can read it on the go.
 - AC-07 Given a 375 px wide screen, when I open any page, then there is no horizontal scroll and the menu opens with a button.
@@ -83,7 +88,7 @@ Written before any site code was generated (tag `baseline`).
 | B2 | Build script: templates + JSON → `dist/<lang>/` | FR-08, NFR-07 | Must | 1 |
 | B3 | Layout, navigation, switcher, mobile menu | FR-01, FR-08, NFR-01, NFR-02 | Must | 1 |
 | B4 | Seven pages | FR-01..07 | Must | 1 |
-| B5 | Contact form with validation and `mailto:` | FR-09 | Should | 1 |
+| B5 | ~~Contact form with validation and `mailto:`~~ (dropped 3 Dec, see B16) | FR-09 | ~~Should~~ Dropped | 1 |
 | B6 | 404 page and root redirect | FR-10, FR-11 | Should | 1 |
 | B7 | `.htaccess`: HTTPS, headers, 404 | NFR-05, AC-12 | Must | 1 |
 | B8 | Deploy prototype to InfinityFree | T8 | Must | 1 |
@@ -94,6 +99,7 @@ Written before any site code was generated (tag `baseline`).
 | B13 | Manual test with another person, fixes | T6 | Must | 2 |
 | B14 | Release tag, final deploy, report | T8 | Must | 2 |
 | B15 | Dark mode | NFR-03 | Won't (this release) | – |
+| B16 | Change request 3 Dec (owner): no published e-mail; remove the contact form and `mailto:` code, contact page with GitHub and LinkedIn links; hobbies as a list and activities with optional place and period; projects with an optional repository or demo link; tests TC-08 and the e-mail checks updated | FR-07, FR-09 (dropped), NFR-04, US-04, AC-05, AC-06 | Must | 2 |
 
 **Iteration 1 (3–4 Dec):** B1–B8, a working trilingual prototype on InfinityFree.
 **Iteration 2 (5–6 Dec):** B9–B14, quality, review, release.

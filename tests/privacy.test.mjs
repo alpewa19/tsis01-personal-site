@@ -43,11 +43,14 @@ for (const [name, re] of PATTERNS) {
   })
 }
 
-// R2: only the configured contact address may appear; the owner's main address never.
-test('no e-mail address other than the configured contact address in dist/', () => {
-  const allowed = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'en.json'), 'utf8')).contact.email
-  const found = built.flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]+/g)].map((m) => m[0]))
-  assert.deepEqual([...new Set(found)].filter((e) => e !== allowed), [])
+// R2 (changed 3 Dec): the owner publishes no e-mail at all, so every file in dist/ must be free of
+// e-mail addresses and mailto: links (FR-09 dropped).
+test('no e-mail address and no mailto: link anywhere in dist/', () => {
+  assert.ok(built.length > 0, 'run npm run build first')
+  const found = built.flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]+/g)].map((m) => `${path.relative(ROOT, f)}: ${m[0]}`))
+  assert.deepEqual(found, [])
+  const mailto = built.filter((f) => /mailto:/i.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f))
+  assert.deepEqual(mailto, [])
 })
 
 test('dist/ makes no requests to other hosts (NFR-05, NFR-06)', () => {
