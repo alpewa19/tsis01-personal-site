@@ -102,6 +102,7 @@ function setupContactForm() {
       '?subject=' + encodeURIComponent(d.subject) +
       '&body=' + encodeURIComponent(body);
 
+    form.dataset.lastHref = href; // read by the browser test (TC-08)
     status.textContent = d.success;
     status.classList.add('is-ok');
     window.location.href = href;

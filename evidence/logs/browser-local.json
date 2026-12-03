@@ -1,0 +1,90 @@
+{
+  "base": "local dist/",
+  "ranAt": "2026-12-03T12:29:01.860Z",
+  "results": [
+    {
+      "id": "TC-01",
+      "name": "navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-02",
+      "name": "language switcher",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-03",
+      "name": "lang/title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-04",
+      "name": "Kazakh letters",
+      "pass": true,
+      "detail": "letters seen: і ұ ғ ө ә қ ң ү"
+    },
+    {
+      "id": "TC-05",
+      "name": "responsive layout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-06",
+      "name": "mobile menu",
+      "pass": true,
+      "detail": "{\"before\":[\"false\",false],\"opened\":[\"true\",true],\"closed\":\"false\"}"
+    },
+    {
+      "id": "TC-07",
+      "name": "link check",
+      "pass": true,
+      "detail": "25 internal checked; external: https://github.com/alpewa19 https://github.com/alpewa19/club-gear-desk-a6 https://alpewa19.github.io/club-gear-desk-a6/code-based/ https://github.com/alpewa19/smart-campus-practice-12 https://github.com/alpewa19/cs50p-prediction-checker https://github.com/alpewa19/ADS_Labs https://github.com/alpewa19/color_palette_explorer https://colorpaletteexplorer.netlify.app/"
+    },
+    {
+      "id": "TC-08",
+      "name": "contact form",
+      "pass": true,
+      "detail": "recipient: TODO; mailto: mailto:TODO?subject=Message%20from%20the%20website&body=Hi%20%26%20welcome%3F%0A; success: Your mail app should open now. Nothing was stored on this site.; "
+    },
+    {
+      "id": "TC-09",
+      "name": "axe accessibility",
+      "pass": true,
+      "detail": "23 pages; "
+    },
+    {
+      "id": "TC-10",
+      "name": "keyboard and skip link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-11",
+      "name": "works without JS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-12",
+      "name": "404 page",
+      "pass": true,
+      "detail": "status 404; links /kk/index.html /ru/index.html /en/index.html"
+    },
+    {
+      "id": "TC-13",
+      "name": "root redirect",
+      "pass": true,
+      "detail": "landed on /ru/index.html"
+    },
+    {
+      "id": "TC-14",
+      "name": "reduced motion",
+      "pass": true,
+      "detail": "animated elements: 0"
+    }
+  ]
+}

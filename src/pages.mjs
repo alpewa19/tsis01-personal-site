@@ -13,7 +13,7 @@ function pageHead(t, key) {
 
 function portrait(c) {
   const { a, t, raw } = binder(c);
-  if (raw('home.photo') !== TODO) {
+  if (raw('home.photo') && raw('home.photo') !== TODO) {
     return `<img class="portrait__img" src="../img/${attr(raw('home.photo'))}" alt="${a('home.photoAlt')}" width="320" height="320">`;
   }
   return `<svg class="portrait__mono" viewBox="0 0 200 200" role="img" aria-label="${a('home.monogramLabel')}">
