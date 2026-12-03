@@ -1,0 +1,17 @@
+# 08. Deployment to InfinityFree
+
+| Item | Value |
+|---|---|
+| Hosting | InfinityFree free plan (sponsored by iFastNet) |
+| Subdomain | `ruslanalpenov.freedev.app` (no student ID in the name) |
+| Account | created on 3 Dec 2026 in the InfinityFree client area by the owner's session; the hosting password was left for InfinityFree to generate and was never typed or stored by the AI agent |
+| Upload method | Online File Manager → `htdocs` (ZIP of `dist/`, then extract) |
+| HTTPS | free SSL certificate from the SSL Certificates section + `.htaccess` redirect |
+
+## Log
+
+1. Owner registered the InfinityFree client-area account and passed the human checks (Cloudflare Turnstile and "confirm that you are human"). The AI agent cannot do these steps.
+2. First "Create Account" attempt failed: *"A DNS error occurred while trying to create your account. Please try again later."* The status page showed an open incident at the time: *Control Panel on cpanel.infinityfree.com unreachable* (3 Dec, 09:51 UTC, re-opened 12:34 UTC). Second attempt a minute later succeeded; the account showed *Pending Creation*.
+3. The free subdomain cannot get a custom certificate: the SSL Certificates page says *"Free subdomains no longer support custom SSL certificates and are automatically protected by a system-wide certificate."* So HTTPS comes from the host, and our `.htaccess` only adds the redirect from `http://`.
+4. DNS for `ruslanalpenov.freedev.app` first pointed to a parking address (199.59.243.225) and switched to the hosting server 185.27.134.118 about a minute after the account became *Active*.
+5. For a while after activation the online File Manager showed an empty home folder (no `htdocs` yet), and the server accepted TCP connections on ports 80 and 443 but returned no HTTP response. This was during the open control-panel incident on the status page.

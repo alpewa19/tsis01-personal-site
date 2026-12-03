@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 *.local
 evidence/tmp/
+report/*.html
+report/01_Report.md
+report/03_AI_Evidence.md
