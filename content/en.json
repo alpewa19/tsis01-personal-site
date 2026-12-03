@@ -12,7 +12,8 @@
     "navLabel": "Main menu",
     "switcherLabel": "Language",
     "githubUrl": "https://github.com/alpewa19",
-    "githubLabel": "GitHub"
+    "githubLabel": "GitHub",
+    "linkedinUrl": "https://www.linkedin.com/in/ruslan-alpenov-42379023b/"
   },
   "nav": {
     "index": "Home",
@@ -58,7 +59,7 @@
     "lead": "3rd-year student at Kazakh-British Technical University (KBTU).",
     "intro": "This site puts my education, courses, projects and plans in one place.",
     "programmeLabel": "Programme",
-    "programme": "TODO",
+    "programme": "Information Technologies",
     "universityLabel": "University",
     "university": "KBTU, 3rd year",
     "cityLabel": "City",
@@ -70,7 +71,7 @@
     "monogramLabel": "Initials of Ruslan Alpenov",
     "sectionsHeading": "Sections",
     "cardEducation": "University, programme and previous school.",
-    "cardProjects": "Five public projects with links to the code.",
+    "cardProjects": "Six projects with links to the code or the live site.",
     "cardPlans": "Study and career plans."
   },
   "education": {
@@ -78,11 +79,11 @@
     "universityHeading": "University",
     "universityName": "Kazakh-British Technical University (KBTU)",
     "yearLabel": "Year",
-    "year": "3rd year",
+    "year": "3rd year (since 2024)",
     "programmeLabel": "Programme",
-    "programme": "TODO",
+    "programme": "Information Technologies",
     "schoolHeading": "Previous school",
-    "school": "TODO"
+    "school": "Republican Physics and Mathematics School (RFMSh), graduate"
   },
   "courses": {
     "heading": "Courses",
@@ -148,9 +149,49 @@
   "hobbies": {
     "heading": "Hobbies and achievements",
     "hobbiesHeading": "Hobbies",
-    "hobbies": "TODO",
+    "hobbies": [
+      "Mathematics and problem solving. I graduated from the Republican Physics and Mathematics School.",
+      "Languages: I study Kazakh and English, and I build Tillab, a platform for learning Kazakh."
+    ],
     "achievementsHeading": "Achievements and activities",
-    "achievements": "TODO"
+    "activities": [
+      {
+        "title": "Automation & AI Specialist / Developer",
+        "place": "Proryv (remote)",
+        "period": "April – September 2026",
+        "text": "Worked on React and Next.js interfaces for teachers and students, checked AI-generated learning materials, and automated advertising and sales data collection with scheduled jobs and reports."
+      },
+      {
+        "title": "Front-End Development with AI Tools (course)",
+        "place": "EPAM / Tech Orda",
+        "period": "November 2025 – July 2026",
+        "text": "React, TypeScript, asynchronous JavaScript, responsive CSS and web performance."
+      },
+      {
+        "title": "Mathematics tutor",
+        "place": "Individual lessons",
+        "period": "",
+        "text": "I help school students prepare for mathematics exams."
+      },
+      {
+        "title": "Mathematics teacher",
+        "place": "Fizmat Academy summer camp (RFMSh)",
+        "period": "2023",
+        "text": "Planned and taught mathematics lessons for 6th-grade students and prepared them for the school's internal exams."
+      },
+      {
+        "title": "Exam marker",
+        "place": "Intellect, Astana",
+        "period": "2023",
+        "text": "Checked and marked tests for students in grades 6–11."
+      },
+      {
+        "title": "Languages",
+        "place": "",
+        "period": "",
+        "text": "Russian: native. English: B2 (Upper-Intermediate)."
+      }
+    ]
   },
   "projects": {
     "heading": "Projects",
@@ -161,6 +202,14 @@
     "repoLink": "Repository",
     "demoLink": "Demo",
     "items": [
+      {
+        "name": "Tillab (til.lab)",
+        "what": "A platform for learning Kazakh: grammar, a dictionary, a reader, games and spaced-repetition flashcards, with Kazakh text-to-speech audio for 1,010 words and 5,017 phrases.",
+        "stack": "Next.js, React, Supabase, Docker",
+        "role": "Developer, own project",
+        "repo": "",
+        "demo": "https://tillab.app/"
+      },
       {
         "name": "club-gear-desk-a6",
         "what": "An equipment reservation feature for a fictional student club. It was built twice against one contract: in plain JavaScript and in the Node-RED low-code tool. The work includes AI agent code review and security testing.",
@@ -206,35 +255,21 @@
   "plans": {
     "heading": "Plans",
     "studyHeading": "Study",
-    "study": "TODO",
+    "study": "Finish my Information Technologies degree at KBTU and keep studying machine learning with my own plan: Python, NumPy and the maths behind it.",
     "careerHeading": "Career",
-    "career": "TODO"
+    "career": "Grow as a full-stack developer in applied AI and data automation: web applications with React, Next.js and Node.js that work with AI models and business data."
   },
   "contact": {
     "heading": "Contact",
-    "intro": "Write to me through the form below or find me on GitHub.",
-    "email": "TODO",
+    "intro": "You can find me on GitHub and LinkedIn. I do not publish an e-mail address or phone number on this site.",
     "linksHeading": "Links",
     "githubText": "GitHub profile",
-    "formHeading": "Send a message",
-    "nameLabel": "Name",
-    "emailLabel": "Your e-mail",
-    "messageLabel": "Message",
-    "submit": "Open in mail app",
-    "formNote": "The button opens your own mail app with this text. The site does not send or store anything.",
-    "errorName": "Enter your name.",
-    "errorEmailEmpty": "Enter your e-mail.",
-    "errorEmailInvalid": "This e-mail address does not look right.",
-    "errorMessage": "Write a message.",
-    "errorSummary": "Check the highlighted fields.",
-    "success": "Your mail app should open now. Nothing was stored on this site.",
-    "subject": "Message from the website",
-    "bodyFrom": "From",
     "privacyHeading": "Privacy",
-    "privacy": "This site sets no cookies of its own and uses no analytics or third-party scripts. The free hosting provider (InfinityFree) runs a technical anti-bot check that sets its own cookie, and keeps standard server logs. The contact form does not send data anywhere: it only opens your own mail app with the text you typed. Pages contain only information I chose to publish."
+    "privacy": "This site sets no cookies of its own and uses no analytics or third-party scripts. The free hosting provider (InfinityFree) runs a technical anti-bot check that sets its own cookie, and keeps standard server logs. Pages contain only information I chose to publish.",
+    "linkedinText": "LinkedIn profile"
   },
   "footer": {
-    "privacyLink": "No cookies or analytics. Privacy statement",
+    "privacyLink": "No cookies of its own, no analytics. Privacy statement",
     "copyright": "© 2026 Ruslan Alpenov"
   },
   "notFound": {
