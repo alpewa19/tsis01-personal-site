@@ -1,0 +1,212 @@
+{
+  "lang": {
+    "code": "ru",
+    "short": "Рус",
+    "name": "Русский"
+  },
+  "site": {
+    "name": "Руслан Алпенов",
+    "monogram": "РА",
+    "skipLink": "Перейти к содержанию",
+    "menuButton": "Меню",
+    "navLabel": "Основное меню",
+    "switcherLabel": "Язык",
+    "githubUrl": "https://github.com/alpewa19",
+    "githubLabel": "GitHub"
+  },
+  "nav": {
+    "index": "Главная",
+    "education": "Образование",
+    "courses": "Курсы",
+    "hobbies": "Хобби и достижения",
+    "projects": "Проекты",
+    "plans": "Планы",
+    "contact": "Контакты"
+  },
+  "pages": {
+    "index": {
+      "title": "Главная",
+      "description": "Руслан Алпенов, студент 3 курса Казахстанско-Британского технического университета: образование, курсы, проекты и планы."
+    },
+    "education": {
+      "title": "Образование",
+      "description": "Где учится Руслан Алпенов: Казахстанско-Британский технический университет, специальность и школа."
+    },
+    "courses": {
+      "title": "Курсы",
+      "description": "Курсы, которые Руслан Алпенов прошёл в КБТУ и самостоятельно."
+    },
+    "hobbies": {
+      "title": "Хобби и достижения",
+      "description": "Хобби, достижения и внеучебная активность Руслана Алпенова."
+    },
+    "projects": {
+      "title": "Проекты",
+      "description": "Открытые проекты Руслана Алпенова со ссылками на код и демо."
+    },
+    "plans": {
+      "title": "Планы",
+      "description": "Планы Руслана Алпенова на учёбу и карьеру."
+    },
+    "contact": {
+      "title": "Контакты",
+      "description": "Как связаться с Русланом Алпеновым, ссылки и заявление о приватности."
+    }
+  },
+  "home": {
+    "greeting": "Привет, я Руслан.",
+    "lead": "Студент 3 курса Казахстанско-Британского технического университета (КБТУ).",
+    "intro": "На этом сайте собраны моё образование, курсы, проекты и планы.",
+    "programmeLabel": "Специальность",
+    "programme": "TODO",
+    "universityLabel": "Университет",
+    "university": "КБТУ, 3 курс",
+    "cityLabel": "Город",
+    "city": "Астана",
+    "ctaProjects": "Смотреть проекты",
+    "ctaContact": "Связаться",
+    "photo": "TODO",
+    "photoAlt": "Фото Руслана Алпенова",
+    "monogramLabel": "Инициалы Руслана Алпенова",
+    "sectionsHeading": "Разделы",
+    "cardEducation": "Университет, специальность и школа.",
+    "cardProjects": "Пять открытых проектов со ссылками на код.",
+    "cardPlans": "Планы на учёбу и карьеру."
+  },
+  "education": {
+    "heading": "Образование",
+    "universityHeading": "Университет",
+    "universityName": "Казахстанско-Британский технический университет (КБТУ)",
+    "yearLabel": "Курс",
+    "year": "3 курс",
+    "programmeLabel": "Специальность",
+    "programme": "TODO",
+    "schoolHeading": "Школа",
+    "school": "TODO"
+  },
+  "courses": {
+    "heading": "Курсы",
+    "intro": "Курсы, которые я прошёл в КБТУ и самостоятельно.",
+    "year3Heading": "3 курс (текущий)",
+    "year3": [
+      "Программная инженерия",
+      "Основы кибербезопасности",
+      "Сети и безопасность",
+      "Основы информационных систем",
+      "Бизнес-информационные системы",
+      "Межкультурная коммуникация (английский язык)"
+    ],
+    "year2Heading": "2 курс",
+    "year2": [
+      "Алгоритмы и структуры данных",
+      "Криптография",
+      "ИТ-инфраструктура",
+      "Казахский язык"
+    ],
+    "selfHeading": "Самостоятельно",
+    "self": [
+      "Python: курс Harvard CS50P",
+      "Машинное обучение: собственный план изучения"
+    ]
+  },
+  "hobbies": {
+    "heading": "Хобби и достижения",
+    "hobbiesHeading": "Хобби",
+    "hobbies": "TODO",
+    "achievementsHeading": "Достижения и активность",
+    "achievements": "TODO"
+  },
+  "projects": {
+    "heading": "Проекты",
+    "intro": "Открытые репозитории из моего аккаунта GitHub.",
+    "whatLabel": "Что сделано",
+    "stackLabel": "Технологии",
+    "roleLabel": "Моя роль",
+    "repoLink": "Репозиторий",
+    "demoLink": "Демо",
+    "items": [
+      {
+        "name": "club-gear-desk-a6",
+        "what": "Функция бронирования инвентаря для вымышленного студенческого клуба. Сделана дважды по одному контракту: на чистом JavaScript и в low-code инструменте Node-RED. В работу входят ревью кода AI-агентом и тестирование безопасности.",
+        "stack": "JavaScript, Node-RED",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/club-gear-desk-a6",
+        "demo": "https://alpewa19.github.io/club-gear-desk-a6/code-based/"
+      },
+      {
+        "name": "smart-campus-practice-12",
+        "what": "Проверка свободных аудиторий для Smart Campus, сделанная кодом и в low-code инструменте, чтобы сравнить два подхода.",
+        "stack": "TODO",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/smart-campus-practice-12",
+        "demo": ""
+      },
+      {
+        "name": "cs50p-prediction-checker",
+        "what": "Финальный проект CS50P: программа на Python, которая проверяет результаты прогнозов, с тестами на pytest.",
+        "stack": "Python, pytest",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/cs50p-prediction-checker",
+        "demo": ""
+      },
+      {
+        "name": "ADS_Labs",
+        "what": "Лабораторные работы на C++ по курсу «Алгоритмы и структуры данных».",
+        "stack": "C++",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/ADS_Labs",
+        "demo": ""
+      },
+      {
+        "name": "color_palette_explorer",
+        "what": "Веб-инструмент для подбора цветовых палитр с помощью ползунков HSL.",
+        "stack": "TODO",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/color_palette_explorer",
+        "demo": "https://colorpaletteexplorer.netlify.app/"
+      }
+    ]
+  },
+  "plans": {
+    "heading": "Планы",
+    "studyHeading": "Учёба",
+    "study": "TODO",
+    "careerHeading": "Карьера",
+    "career": "TODO"
+  },
+  "contact": {
+    "heading": "Контакты",
+    "intro": "Напишите мне через форму ниже или найдите меня на GitHub.",
+    "email": "TODO",
+    "linksHeading": "Ссылки",
+    "githubText": "Профиль на GitHub",
+    "formHeading": "Написать сообщение",
+    "nameLabel": "Имя",
+    "emailLabel": "Ваш e-mail",
+    "messageLabel": "Сообщение",
+    "submit": "Открыть в почтовом приложении",
+    "formNote": "Кнопка открывает ваше почтовое приложение с этим текстом. Сайт ничего не отправляет и не хранит.",
+    "errorName": "Введите имя.",
+    "errorEmailEmpty": "Введите e-mail.",
+    "errorEmailInvalid": "Адрес e-mail введён неверно.",
+    "errorMessage": "Напишите сообщение.",
+    "errorSummary": "Проверьте отмеченные поля.",
+    "success": "Сейчас должно открыться ваше почтовое приложение. На сайте ничего не сохранено.",
+    "subject": "Сообщение с сайта",
+    "bodyFrom": "От",
+    "privacyHeading": "Приватность",
+    "privacy": "Этот сайт не использует cookie, аналитику и сторонние скрипты и ничего не хранит о посетителях. Форма связи никуда не отправляет данные: она только открывает ваше почтовое приложение с введённым текстом. На страницах есть только та информация, которую я сам решил опубликовать."
+  },
+  "footer": {
+    "privacyLink": "Без cookie и аналитики. Заявление о приватности",
+    "copyright": "© 2026 Руслан Алпенов"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "text": "Такой страницы нет.",
+    "homeLink": "Главная на русском"
+  },
+  "root": {
+    "choose": "Выберите язык"
+  }
+}

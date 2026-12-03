@@ -1,0 +1,16 @@
+{
+  "name": "ruslan-alpenov-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trilingual static personal website (kk, ru, en), built from JSON with a dependency-free Node.js script.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:release": "node build.mjs --release",
+    "test": "node --test tests/"
+  }
+}

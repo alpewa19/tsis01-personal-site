@@ -1,0 +1,212 @@
+{
+  "lang": {
+    "code": "en",
+    "short": "Eng",
+    "name": "English"
+  },
+  "site": {
+    "name": "Ruslan Alpenov",
+    "monogram": "RA",
+    "skipLink": "Skip to content",
+    "menuButton": "Menu",
+    "navLabel": "Main menu",
+    "switcherLabel": "Language",
+    "githubUrl": "https://github.com/alpewa19",
+    "githubLabel": "GitHub"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "courses": "Courses",
+    "hobbies": "Hobbies and achievements",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "index": {
+      "title": "Home",
+      "description": "Ruslan Alpenov, 3rd-year student at Kazakh-British Technical University: education, courses, projects and plans."
+    },
+    "education": {
+      "title": "Education",
+      "description": "Where Ruslan Alpenov studies: Kazakh-British Technical University, programme and previous school."
+    },
+    "courses": {
+      "title": "Courses",
+      "description": "Courses Ruslan Alpenov has taken at KBTU and on his own."
+    },
+    "hobbies": {
+      "title": "Hobbies and achievements",
+      "description": "Hobbies, achievements and activities of Ruslan Alpenov."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Public projects by Ruslan Alpenov with links to the code and demos."
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Study and career plans of Ruslan Alpenov."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to contact Ruslan Alpenov, links and privacy statement."
+    }
+  },
+  "home": {
+    "greeting": "Hi, I'm Ruslan.",
+    "lead": "3rd-year student at Kazakh-British Technical University (KBTU).",
+    "intro": "This site puts my education, courses, projects and plans in one place.",
+    "programmeLabel": "Programme",
+    "programme": "TODO",
+    "universityLabel": "University",
+    "university": "KBTU, 3rd year",
+    "cityLabel": "City",
+    "city": "Astana",
+    "ctaProjects": "See projects",
+    "ctaContact": "Contact",
+    "photo": "TODO",
+    "photoAlt": "Photo of Ruslan Alpenov",
+    "monogramLabel": "Initials of Ruslan Alpenov",
+    "sectionsHeading": "Sections",
+    "cardEducation": "University, programme and previous school.",
+    "cardProjects": "Five public projects with links to the code.",
+    "cardPlans": "Study and career plans."
+  },
+  "education": {
+    "heading": "Education",
+    "universityHeading": "University",
+    "universityName": "Kazakh-British Technical University (KBTU)",
+    "yearLabel": "Year",
+    "year": "3rd year",
+    "programmeLabel": "Programme",
+    "programme": "TODO",
+    "schoolHeading": "Previous school",
+    "school": "TODO"
+  },
+  "courses": {
+    "heading": "Courses",
+    "intro": "Courses I have taken at KBTU and on my own.",
+    "year3Heading": "3rd year (current)",
+    "year3": [
+      "Software Engineering",
+      "Cybersecurity Essentials",
+      "Networks and Security",
+      "Basics of Information Systems",
+      "Business Information Systems",
+      "Cross-Cultural Communication (English)"
+    ],
+    "year2Heading": "2nd year",
+    "year2": [
+      "Algorithms and Data Structures",
+      "Cryptography",
+      "IT Infrastructure",
+      "Kazakh language"
+    ],
+    "selfHeading": "Self-study",
+    "self": [
+      "Python: Harvard CS50P course",
+      "Machine learning: my own study plan"
+    ]
+  },
+  "hobbies": {
+    "heading": "Hobbies and achievements",
+    "hobbiesHeading": "Hobbies",
+    "hobbies": "TODO",
+    "achievementsHeading": "Achievements and activities",
+    "achievements": "TODO"
+  },
+  "projects": {
+    "heading": "Projects",
+    "intro": "Public repositories from my GitHub account.",
+    "whatLabel": "What was built",
+    "stackLabel": "Stack",
+    "roleLabel": "My role",
+    "repoLink": "Repository",
+    "demoLink": "Demo",
+    "items": [
+      {
+        "name": "club-gear-desk-a6",
+        "what": "An equipment reservation feature for a fictional student club. It was built twice against one contract: in plain JavaScript and in the Node-RED low-code tool. The work includes AI agent code review and security testing.",
+        "stack": "JavaScript, Node-RED",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/club-gear-desk-a6",
+        "demo": "https://alpewa19.github.io/club-gear-desk-a6/code-based/"
+      },
+      {
+        "name": "smart-campus-practice-12",
+        "what": "A Smart Campus room availability checker, built in code and with a low-code tool to compare the two approaches.",
+        "stack": "TODO",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/smart-campus-practice-12",
+        "demo": ""
+      },
+      {
+        "name": "cs50p-prediction-checker",
+        "what": "The final project for CS50P: a Python program that checks prediction results, with pytest tests.",
+        "stack": "Python, pytest",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/cs50p-prediction-checker",
+        "demo": ""
+      },
+      {
+        "name": "ADS_Labs",
+        "what": "Lab work in C++ for the Algorithms and Data Structures course.",
+        "stack": "C++",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/ADS_Labs",
+        "demo": ""
+      },
+      {
+        "name": "color_palette_explorer",
+        "what": "A web tool for building colour palettes with HSL sliders.",
+        "stack": "TODO",
+        "role": "TODO",
+        "repo": "https://github.com/alpewa19/color_palette_explorer",
+        "demo": "https://colorpaletteexplorer.netlify.app/"
+      }
+    ]
+  },
+  "plans": {
+    "heading": "Plans",
+    "studyHeading": "Study",
+    "study": "TODO",
+    "careerHeading": "Career",
+    "career": "TODO"
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "Write to me through the form below or find me on GitHub.",
+    "email": "TODO",
+    "linksHeading": "Links",
+    "githubText": "GitHub profile",
+    "formHeading": "Send a message",
+    "nameLabel": "Name",
+    "emailLabel": "Your e-mail",
+    "messageLabel": "Message",
+    "submit": "Open in mail app",
+    "formNote": "The button opens your own mail app with this text. The site does not send or store anything.",
+    "errorName": "Enter your name.",
+    "errorEmailEmpty": "Enter your e-mail.",
+    "errorEmailInvalid": "This e-mail address does not look right.",
+    "errorMessage": "Write a message.",
+    "errorSummary": "Check the highlighted fields.",
+    "success": "Your mail app should open now. Nothing was stored on this site.",
+    "subject": "Message from the website",
+    "bodyFrom": "From",
+    "privacyHeading": "Privacy",
+    "privacy": "This site does not use cookies, analytics or third-party scripts and stores nothing about visitors. The contact form does not send data anywhere: it only opens your own mail app with the text you typed. Pages contain only information I chose to publish."
+  },
+  "footer": {
+    "privacyLink": "No cookies or analytics. Privacy statement",
+    "copyright": "© 2026 Ruslan Alpenov"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist.",
+    "homeLink": "Home page in English"
+  },
+  "root": {
+    "choose": "Choose a language"
+  }
+}
