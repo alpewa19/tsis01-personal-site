@@ -1,0 +1,102 @@
+{
+  "base": "https://alpenov.freedev.app",
+  "ranAt": "2026-12-04T17:37:45.872Z",
+  "results": [
+    {
+      "id": "TC-01",
+      "name": "navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-02",
+      "name": "language switcher",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-03",
+      "name": "lang/title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-04",
+      "name": "Kazakh letters and translation completeness",
+      "pass": true,
+      "detail": "letters seen: і ұ ғ ө ә қ ң ү; "
+    },
+    {
+      "id": "TC-05",
+      "name": "responsive layout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-06",
+      "name": "mobile menu",
+      "pass": true,
+      "detail": "{\"before\":[\"false\",false],\"opened\":[\"true\",true],\"closed\":\"false\"}"
+    },
+    {
+      "id": "TC-07",
+      "name": "link check",
+      "pass": false,
+      "detail": "25 internal and 10 external checked; unverified (bot-blocked): https://www.linkedin.com/in/ruslan-alpenov-42379023b/ -> 999; broken: https://tillab.app/ -> 503"
+    },
+    {
+      "id": "TC-08",
+      "name": "contact page",
+      "pass": true,
+      "detail": "GitHub and LinkedIn links, no form, no mailto, privacy visible in kk/ru/en"
+    },
+    {
+      "id": "TC-09",
+      "name": "axe accessibility",
+      "pass": true,
+      "detail": "23 pages; "
+    },
+    {
+      "id": "TC-10",
+      "name": "keyboard and skip link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-11",
+      "name": "works without JS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "TC-12",
+      "name": "404 page",
+      "pass": true,
+      "detail": "status 404; links /kk/index.html /ru/index.html /en/index.html"
+    },
+    {
+      "id": "TC-13",
+      "name": "root redirect",
+      "pass": true,
+      "detail": "ru-RU -> /ru/, kk-KZ -> /kk/, de-DE -> /en/"
+    },
+    {
+      "id": "TC-14",
+      "name": "reduced motion",
+      "pass": true,
+      "detail": "animated elements: 0"
+    },
+    {
+      "id": "TC-15",
+      "name": "live HTTPS, headers, cookies",
+      "pass": true,
+      "detail": "protocol https:; headers {\"content-security-policy\":\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'\",\"x-content-type-options\":\"nosniff\",\"referrer-policy\":\"strict-origin-when-cross-origin\",\"x-frame-options\":\"DENY\",\"permissions-policy\":\"camera=(), microphone=(), geolocation=()\",\"strict-transport-security\":null}; cookies set by host: __test; "
+    },
+    {
+      "id": "TC-16",
+      "name": "added features",
+      "pass": true,
+      "detail": "{\"before\":\"light\",\"after\":\"dark\",\"kept\":\"dark\",\"hiddenBefore\":3,\"notShown\":0,\"top\":true,\"progress\":\"1.0000\"} "
+    }
+  ]
+}

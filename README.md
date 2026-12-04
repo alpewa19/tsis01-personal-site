@@ -2,7 +2,7 @@
 
 Trilingual (Қазақша, Русский, English) personal site built for KBTU Software Engineering, TSIS #01 "Personal website through vibe coding".
 
-- Live site: _added after deployment_
+- Live site: https://alpenov.freedev.app/
 - Hosting: InfinityFree, free subdomain, HTTPS
 - Stack: static HTML/CSS/JS generated from JSON by a small Node.js build script. No frameworks, no external requests.
 

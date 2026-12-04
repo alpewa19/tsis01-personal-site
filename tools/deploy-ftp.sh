@@ -15,8 +15,13 @@ printf 'user = "%s:%s"\n' "$FTP_USER" "$FTP_PASS" > "$CFG"; unset FTP_PASS
 count=0
 while IFS= read -r -d '' f; do
   rel="${f#dist/}"
-  curl -sS --fail --ssl-reqd --ftp-create-dirs -K "$CFG" -T "$f" "ftp://$FTP_HOST/htdocs/$rel"
-  count=$((count + 1)); echo "uploaded $rel"
+  # InfinityFree answers 451 when connections come too fast: wait and retry each file up to 5 times.
+  for attempt in 1 2 3 4 5; do
+    if curl -sS --fail --ssl-reqd --ftp-create-dirs -K "$CFG" -T "$f" "ftp://$FTP_HOST/htdocs/$rel"; then break; fi
+    [ "$attempt" = 5 ] && { echo "giving up on $rel"; exit 1; }
+    echo "retry $rel in $((attempt * 5))s"; sleep $((attempt * 5))
+  done
+  count=$((count + 1)); echo "uploaded $rel"; sleep 1
 done < <(find dist -type f -print0)
 echo "done: $count files uploaded to $FTP_HOST/htdocs"
 # InfinityFree's default page would win over our index.html only if it were named index2.html; remove it if present.
