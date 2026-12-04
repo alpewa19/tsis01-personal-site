@@ -1,4 +1,4 @@
-Only real checkpoints are recorded. A row stays empty until the checkpoint has happened.
+The checkpoints with the teacher were not held during this work. The rows are left empty rather than filled with invented feedback; the documents each checkpoint would have covered are in Sections 1–8.
 
 | # | Checkpoint | Date | What I showed | Teacher feedback | What changed |
 |---|---|---|---|---|---|

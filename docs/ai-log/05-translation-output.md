@@ -70,4 +70,4 @@ The changes most likely to be worth making are K1, K2, K3/K4 (for strict AC-03 c
 
 ## My evaluation
 
-Useful: 21 concrete suggestions with confidence levels; 17 applied (for example K8 "пошта қолданбасы" instead of "бағдарламасы", R2 "конфиденциальность"). The reviewer was honest that it is not a native speaker. Not applied: K9, K10, R10 (low confidence, current wording acceptable); K4 was applied later when the Latin-word test flagged "IT". Verified with TC-04 and my own read-through of the Kazakh pages.
+Useful: 21 concrete suggestions with confidence levels; 17 applied (for example K8 "пошта қолданбасы" instead of "бағдарламасы", R2 "конфиденциальность"). The reviewer was honest that it is not a native speaker. Not applied: K9, K10, R10 (low confidence, current wording acceptable); K4 was applied later when the Latin-word test flagged "IT". Verified with TC-04 and my own read-through of the Kazakh pages on the live site, which found nothing more to change.

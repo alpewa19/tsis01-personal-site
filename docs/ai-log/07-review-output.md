@@ -261,3 +261,7 @@ I found 22 problems: 2 high, 10 medium and 10 low. I read every file you listed.
 - **Performance and visuals:** Lighthouse scores, page weight, and what the screenshots actually show.
 - **History and translation:** git history content (R17), and Kazakh translation quality beyond spotting leftover Latin text.
 - **Contrast:** the CSS comments' contrast ratios are assumed correct. I computed only the focus-ring case in R3, by hand.
+
+## My evaluation
+
+This exchange helped me most. The reviewer showed that green tests were hiding a site that could not be released (R1, R2, R10, R14). I checked every finding with a command or a mutation before acting on it (`evidence/logs/review-verify.log`, `review-mutations.log`). Result: 18 accepted, 2 accepted with a different fix (R2, R18), 2 accepted in part (R17, R22), and one part rejected, because tests must not import the page list from the code they test. Its warning about the host's anti-bot cookie (R4) turned out to be true on the live site.

@@ -72,4 +72,4 @@ Nothing was uploaded, so these files cannot be causing anything yet. Once upload
 
 ## My evaluation
 
-Useful: it separated three problems I had mixed up: a stale DNS cache on my network, the host's anti-bot check (why curl gets an empty reply) and the missing FTP login. It advised not to recreate the account; in the end I created a second hosting account, which got working FTP at once, so the first account's FTP was the real blocker. Verified with `dig` against public resolvers, the live tests on alpenov.freedev.app (15 of 16, then 16 after the Tillab link was removed) and the deployment log.
+Useful: it separated three problems I had mixed up: a stale DNS cache on my network, the host's anti-bot check (why curl gets an empty reply) and the missing FTP login. It advised not to recreate the account; in the end I created a second hosting account, which got working FTP at once, so the first account's FTP was the real blocker. Verified with `dig` against public resolvers, the live tests on alpenov.freedev.app (15 of 16; the failing Tillab link was then removed and re-checked) and the deployment log.
