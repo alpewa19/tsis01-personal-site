@@ -4,7 +4,7 @@
 # Usage: tools/deploy-ftp.sh            (FTP user and host default to this site's account)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-FTP_USER="${FTP_USER:-if0_43603734}"
+FTP_USER="${FTP_USER:?set FTP_USER to the hosting account username (InfinityFree > FTP Details)}"
 FTP_HOST="${FTP_HOST:-ftpupload.net}"
 
 node build.mjs --release
