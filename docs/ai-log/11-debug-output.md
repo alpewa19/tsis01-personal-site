@@ -72,4 +72,4 @@ Nothing was uploaded, so these files cannot be causing anything yet. Once upload
 
 ## My evaluation
 
-_To be written by Ruslan._ Checked: `dig @1.1.1.1` returns 185.27.134.118 while the local network resolver still returns 199.59.243.225, as the agent said. The upload went ahead through the File Manager, which does not depend on DNS. The agent was right to warn against recreating the account.
+Useful: it separated three problems I had mixed up: a stale DNS cache on my network, the host's anti-bot check (why curl gets an empty reply) and the missing FTP login. It advised not to recreate the account; in the end I created a second hosting account, which got working FTP at once, so the first account's FTP was the real blocker. Verified with `dig` against public resolvers, the live tests on alpenov.freedev.app (15 of 16, then 16 after the Tillab link was removed) and the deployment log.

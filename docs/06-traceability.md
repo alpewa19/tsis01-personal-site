@@ -42,4 +42,4 @@ Automated results come from `evidence/logs/browser-local.json` (local `dist/`), 
 | D-03 | Review R19 | Build accepted a `javascript:` link from content | Build rejects non-https links | review-verify.log |
 | D-04 | Review R18 | One language could carry a different repo URL | Build checks link equality across languages | review-verify.log |
 | D-05 | Review R4 | Privacy statement claimed "no cookies" although the host's anti-bot check sets one | Statement reworded in kk/ru/en | live cookie check (TC-15) |
-| D-06 | TC-07 (exchange 5) | tillab.app answered 503: Vercel deployment paused | Owner action (resume deployment) or remove link | TC-07 |
+| D-06 | TC-07 (exchange 5) | tillab.app answered 503: Vercel deployment paused | Owner decision: the Tillab card is kept without a link (repository private, live site paused) | TC-07 |

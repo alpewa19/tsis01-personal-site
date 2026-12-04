@@ -46,4 +46,4 @@ Two of the three runs pass. `npm run test:browser` still fails one test: TC-07 f
 
 ## My evaluation
 
-_To be written by Ruslan._ Checked: the release gate passes for the first time. The agent found a real defect it was not asked about: the Tillab demo (tillab.app) answers 503 because the Vercel deployment is paused. The LinkedIn 999 exception in TC-07 was kept, and the LinkedIn link is checked by hand instead.
+Useful: the agent adapted templates, CSS, JS and tests to my decision not to publish an e-mail, without touching my content, and kept the old acceptance criteria as crossed-out history. It found a defect it was not asked about (tillab.app answering 503). Questionable: the LinkedIn status 999 exception in TC-07; I kept it only for that host and checked the LinkedIn link by hand. Verified with `npm test`, the release gate and the browser tests.

@@ -11,6 +11,6 @@ Known limitations
 - The host sets its own anti-bot cookie (__test) and keeps standard server logs. The site itself sets no cookies and uses no analytics.
 - HTTPS comes from the host's shared certificate for freedev.app. HSTS is not enabled.
 - There is no contact form, by the owner's choice not to publish an e-mail address. Contact is through GitHub and LinkedIn.
-- The Tillab project link (tillab.app) currently answers 503 because its Vercel deployment is paused.
+- The Tillab project is listed without a link: its repository is private and its live site (tillab.app) is paused.
 - A first hosting account (ruslanalpenov.freedev.app) was created during an InfinityFree control-panel outage and never got a working FTP login. The site was deployed to a second account (alpenov.freedev.app).
 - The Kazakh text was written with AI help and checked by an AI reviewer; the author's own read-through is described in the report, section 6.

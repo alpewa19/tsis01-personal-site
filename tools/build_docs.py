@@ -50,6 +50,11 @@ live_table, live_sum = results("browser-live.json")
 exchanges = sorted(p for p in (DOCS / "ai-log").glob("*.md"))
 
 head = (REPORT / "header.md").read_text(encoding="utf-8")
+# STUDENT_ID=... builds the e-mailed copy into submission/; the public repository copy has no ID.
+SID = os.environ.get("STUDENT_ID", "").strip()
+if SID:
+    head = head.replace("- **Student:** Ruslan Alpenov\n", f"- **Student:** Ruslan Alpenov · **ID:** {SID}\n", 1)
+OUT = ROOT / "submission" if SID else REPORT
 for k, v in {"SITE_URL": cfg["site_url"], "REPO_URL": cfg["repo_url"], "COMMIT": cfg["commit"], "TAG": cfg["tag"],
              "STATIC": cfg["static"], "LOCAL": local_sum, "LIVE": live_sum, "MANUAL": cfg["manual"],
              "EXCHANGES": str(cfg["exchanges"])}.items():
@@ -78,7 +83,7 @@ parts = [
 ]
 report_md = "\n\n".join(parts)
 
-evidence_md = "# TSIS #01: AI evidence\n\n- **Student:** Ruslan Alpenov\n- **Tool and model:** Claude Code (Anthropic), Claude Opus 5.5 (main session and sub-agents)\n\n" \
+evidence_md = "# TSIS #01: AI evidence\n\n- **Student:** Ruslan Alpenov" + (f" · **ID:** {SID}" if SID else "") + "\n- **Tool and model:** Claude Code (Anthropic), Claude Opus 5.5 (main session and sub-agents)\n\n" \
     "Each exchange shows the exact prompt and the complete, unedited response, then my evaluation. Prompts that were saved as separate files are shown before their responses.\n\n" \
     + "\n\n".join(shift(exchange(p.read_text(encoding="utf-8")), 1) for p in exchanges)
 
@@ -99,7 +104,8 @@ def to_pdf(md_text, stem):
     html_path = REPORT / f"{stem}.html"
     html_path.write_text(f"<!doctype html><meta charset='utf-8'><title>{stem}</title><style>{CSS}</style>{html_body}", encoding="utf-8")
     (REPORT / f"{stem}.md").write_text(md_text, encoding="utf-8")
-    subprocess.run(["node", str(ROOT / "tools/print-pdf.mjs"), str(html_path), str(REPORT / f"{stem}.pdf")], check=True)
+    OUT.mkdir(exist_ok=True)
+    subprocess.run(["node", str(ROOT / "tools/print-pdf.mjs"), str(html_path), str(OUT / f"{stem}.pdf")], check=True)
 
 
 to_pdf(report_md, "01_Report")

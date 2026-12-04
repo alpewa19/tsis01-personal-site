@@ -57,4 +57,4 @@ I did not run axe-core or a contrast tool. The contrast ratios are my own calcul
 
 ## My evaluation
 
-_To be written by Ruslan._ Facts checked so far: the agent caught a real mistake in our own wireframe (KBTU is in Almaty, not Astana) and refused to invent project roles. Kazakh wording still needs a personal proof-read.
+Useful: a complete first version that already met most structural requirements (21 pages, switcher, CSP, no external requests). The agent refused to invent my project roles and caught a mistake in my own wireframe (KBTU is in Almaty, not Astana). Problems: my roles and two stacks were left as TODO, and the tests it wrote were too weak to notice that the site was not finished (found later in review). Changed: filled facts from my public repositories, made the photo optional. Verified with `npm test`, the release build and my own look in the browser.

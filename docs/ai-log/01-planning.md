@@ -286,4 +286,4 @@ dist/                                              # то, что загружа
 
 ## My evaluation
 
-_To be written by Ruslan: what was useful, what was wrong or missing, what I changed._
+Useful: the plan turned the brief into concrete minimums (8 FR, 6 NFR, 6 user stories, 12 tests, 6 exchanges) and listed the hosting limits I had not thought about (no `mail()`, the anti-bot check). Wrong or missing: it assumed I would need SSL setup and a working FTP on the first day; in practice the free subdomain had a host certificate and my first account never got FTP. Changed: I chose a subdomain without my student ID, as the plan suggested. Verified by comparing the plan with the eight tasks and the submission list in the brief.
