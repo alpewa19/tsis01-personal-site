@@ -2,7 +2,7 @@ TSIS #01 - Personal website - Ruslan Alpenov
 
 Public HTTPS URL:   https://alpenov.freedev.app/
 Languages:          https://alpenov.freedev.app/kk/  https://alpenov.freedev.app/ru/  https://alpenov.freedev.app/en/
-Repository:         (link added when the repository is published)
+Repository:         https://github.com/alpewa19/tsis01-personal-site
 Final commit:       55f9af9 (tag v1.0 will point to the final commit)
 Login:              none. The site has no login and no private area, so there are no test credentials.
 

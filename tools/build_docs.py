@@ -56,7 +56,7 @@ if SID:
     head = head.replace("- **Student:** Ruslan Alpenov\n", f"- **Student:** Ruslan Alpenov · **ID:** {SID}\n", 1)
 OUT = ROOT / "submission" if SID else REPORT
 for k, v in {"SITE_URL": cfg["site_url"], "REPO_URL": cfg["repo_url"], "COMMIT": cfg["commit"], "TAG": cfg["tag"],
-             "STATIC": cfg["static"], "LOCAL": local_sum, "LIVE": live_sum, "MANUAL": cfg["manual"],
+             "STATIC": cfg["static"], "LOCAL": local_sum, "LIVE": live_sum + cfg.get("live_note", ""), "MANUAL": cfg["manual"],
              "EXCHANGES": str(cfg["exchanges"])}.items():
     head = head.replace("{{" + k + "}}", v)
 

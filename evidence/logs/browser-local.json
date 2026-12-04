@@ -1,6 +1,6 @@
 {
   "base": "local dist/",
-  "ranAt": "2026-12-04T17:20:43.965Z",
+  "ranAt": "2026-12-04T17:50:59.674Z",
   "results": [
     {
       "id": "TC-01",
@@ -41,8 +41,8 @@
     {
       "id": "TC-07",
       "name": "link check",
-      "pass": false,
-      "detail": "25 internal and 10 external checked; unverified (bot-blocked): https://www.linkedin.com/in/ruslan-alpenov-42379023b/ -> 999; broken: https://tillab.app/ -> 503"
+      "pass": true,
+      "detail": "25 internal and 9 external checked; unverified (bot-blocked): https://www.linkedin.com/in/ruslan-alpenov-42379023b/ -> 999"
     },
     {
       "id": "TC-08",
