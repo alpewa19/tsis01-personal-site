@@ -30,6 +30,7 @@ Automated results come from `evidence/logs/browser-local.json` (local `dist/`), 
 | NFR-05 security headers, no third-party requests | static "no external resources", TC-15 headers (live) |
 | NFR-06 page weight ≤ 300 KB | static R16 test |
 | NFR-07 text only in content, release gate | static release-gate test (`RELEASE=1 npm test`), build invariants |
+| B15/B17 added features: theme toggle kept across pages, progress bar, back-to-top, scroll reveal, axe in the dark theme | TC-16 |
 | Works without JS (own code) | TC-11 (local only; on the live host the anti-bot check needs JS, see design R5) |
 
 ## Defects found by testing

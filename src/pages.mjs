@@ -17,7 +17,8 @@ function portrait(c) {
     return `<img class="portrait__img" src="../img/${attr(raw('home.photo'))}" alt="${a('home.photoAlt')}" width="320" height="320">`;
   }
   return `<svg class="portrait__mono" viewBox="0 0 200 200" role="img" aria-label="${a('home.monogramLabel')}">
-        <rect width="200" height="200" rx="28" class="mono-bg"/>
+        <defs><linearGradient id="g-mono" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+        <rect width="200" height="200" rx="28" class="mono-bg" fill="url(#g-mono)"/>
         <circle cx="160" cy="44" r="18" class="mono-dot"/>
         <path d="M0 150 C 50 120, 110 190, 200 140 L200 200 L0 200 Z" class="mono-wave"/>
         <text x="100" y="118" text-anchor="middle" class="mono-text">${t('site.monogram')}</text>
@@ -27,7 +28,7 @@ function portrait(c) {
 function index(c) {
   const { t } = binder(c);
   const card = (page, key) => `<li>
-          <a class="card-link" href="${page}.html">
+          <a class="card-link spot" href="${page}.html">
             <span class="card-link__title">${t(`nav.${page}`)}</span>
             <span class="card-link__text">${t(key)}</span>
             ${arrow}
@@ -66,7 +67,7 @@ function education(c) {
   const { t } = binder(c);
   return `    ${pageHead(t, 'education.heading')}
     <div class="panels reveal">
-      <section class="panel" aria-labelledby="uni-title">
+      <section class="panel spot" data-reveal aria-labelledby="uni-title">
         <h2 id="uni-title">${t('education.universityHeading')}</h2>
         <p class="panel__big">${t('education.universityName')}</p>
         <dl class="facts">
@@ -74,7 +75,7 @@ function education(c) {
           <div><dt>${t('education.programmeLabel')}</dt><dd>${t('education.programme')}</dd></div>
         </dl>
       </section>
-      <section class="panel" aria-labelledby="school-title">
+      <section class="panel spot" data-reveal aria-labelledby="school-title">
         <h2 id="school-title">${t('education.schoolHeading')}</h2>
         <p>${t('education.school')}</p>
       </section>
@@ -114,7 +115,7 @@ function hobbies(c) {
   }).join('\n          ');
   return `    ${pageHead(t, 'hobbies.heading')}
     <div class="hobbies-layout reveal">
-      <section class="panel" aria-labelledby="hobbies-title">
+      <section class="panel spot" data-reveal aria-labelledby="hobbies-title">
         <h2 id="hobbies-title">${t('hobbies.hobbiesHeading')}</h2>
         <ul class="plain-list">
           ${hobbyItems}
@@ -141,7 +142,7 @@ function projects(c) {
     ].filter(Boolean).map(([href, key], n) =>
       `<a class="button${n === 0 ? ' button--primary' : ''}" href="${attr(href)}">${t(key)} ${extIcon}</a>`).join('\n              ');
     return `<li>
-          <article class="project" aria-labelledby="${id}">
+          <article class="project spot" data-reveal aria-labelledby="${id}">
             <h2 id="${id}" class="project__name">${text(p.name)}</h2>
             <dl class="project__meta">
               <div><dt>${t('projects.whatLabel')}</dt><dd>${text(p.what)}</dd></div>
@@ -165,11 +166,11 @@ function plans(c) {
   const { t } = binder(c);
   return `    ${pageHead(t, 'plans.heading')}
     <div class="panels reveal">
-      <section class="panel" aria-labelledby="study-title">
+      <section class="panel spot" data-reveal aria-labelledby="study-title">
         <h2 id="study-title">${t('plans.studyHeading')}</h2>
         <p>${t('plans.study')}</p>
       </section>
-      <section class="panel" aria-labelledby="career-title">
+      <section class="panel spot" data-reveal aria-labelledby="career-title">
         <h2 id="career-title">${t('plans.careerHeading')}</h2>
         <p>${t('plans.career')}</p>
       </section>
@@ -182,7 +183,7 @@ function contact(c) {
   return `    ${pageHead(t, 'contact.heading')}
     <p class="page-intro reveal">${t('contact.intro')}</p>
     <div class="panels reveal">
-      <section class="panel" aria-labelledby="links-title">
+      <section class="panel spot" data-reveal aria-labelledby="links-title">
         <h2 id="links-title">${t('contact.linksHeading')}</h2>
         <ul class="contact-links">
           <li><a class="button button--primary" href="${a('site.githubUrl')}" rel="me">${t('contact.githubText')} ${extIcon}</a></li>

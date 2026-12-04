@@ -2,15 +2,20 @@
    Breakpoints: base = phones (375 px), 768 px = tablets, 1280 px = desktop. */
 
 :root {
-  --bg: #f6f4ef;
+  /* Monochrome palette: white, greys, black. Contrast noted against the lightest and darkest page tones. */
+  --bg: #f4f4f3;
+  --bg-2: #e4e4e2;          /* end of the page gradient */
   --surface: #ffffff;
-  --text: #1b2220;          /* 15.6:1 on --bg */
-  --muted: #47524e;         /* 7.4:1 on --bg */
-  --accent: #0c5a53;        /* 7.5:1 on white, 7.0:1 on --bg */
-  --accent-soft: #e3efec;
+  --surface-2: #f1f1f0;
+  --text: #121212;          /* 17:1 on --bg, 14.5:1 on --bg-2 */
+  --muted: #474747;         /* 8.6:1 on --bg, 7.3:1 on --bg-2 */
+  --accent: #161616;        /* buttons and links; 17:1 on white */
+  --accent-2: #4a4a4a;      /* gradient end of dark surfaces */
+  --accent-soft: #e9e9e8;
   --on-accent: #ffffff;
-  --line: #d6d1c4;
-  --warm: #c9622c;          /* decoration only, never text */
+  --line: #d2d2d0;
+  --warm: #9a9a98;          /* decoration only, never text */
+  --shine: rgba(255, 255, 255, .55);
   --focus: #b8380a;         /* 4.9:1 on --bg, outline only */
   --todo-bg: #fde68a;
   --radius: 14px;
@@ -28,6 +33,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -90,7 +96,7 @@ mark.todo {
 /* ---------- Header ---------- */
 
 .site-header {
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
   border-bottom: 1px solid var(--line);
 }
 .site-header__inner {
@@ -114,8 +120,7 @@ mark.todo {
 }
 .brand__mark { flex: none; }
 .brand__name { white-space: nowrap; }
-.brand__mark .mark-bg { fill: var(--accent); }
-.brand__mark .mark-line { stroke: var(--on-accent); stroke-width: 3.5; }
+.brand__mark .mark-line { stroke: #ffffff; stroke-width: 3.5; }
 
 .menu-toggle {
   display: inline-flex;
@@ -231,10 +236,9 @@ mark.todo {
 .portrait { max-width: 14rem; }
 .portrait__img,
 .portrait__mono { display: block; width: 100%; height: auto; border-radius: 28px; }
-.portrait__mono .mono-bg { fill: var(--accent); }
 .portrait__mono .mono-dot { fill: var(--warm); }
-.portrait__mono .mono-wave { fill: #0a4a44; stroke: none; }
-.portrait__mono .mono-text { fill: var(--on-accent); font: 700 64px var(--font); letter-spacing: 2px; }
+.portrait__mono .mono-wave { fill: rgba(255, 255, 255, .08); stroke: none; }
+.portrait__mono .mono-text { fill: #ffffff; font: 700 64px var(--font); letter-spacing: 2px; }
 
 .cards { list-style: none; display: grid; gap: var(--gap); }
 .card-link {
@@ -437,4 +441,79 @@ mark.todo {
   .projects { grid-template-columns: repeat(3, 1fr); }
   .course-groups { grid-template-columns: repeat(3, 1fr); }
   .course-group:first-child { grid-row: auto; }
+}
+
+/* ---------- Monochrome gradients ---------- */
+
+.button--primary, .lang-switch a[aria-current="true"], .menu-toggle[aria-expanded="true"] {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+.card-link, .project, .panel, .course-list li {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+.site-footer { background: linear-gradient(180deg, #1f1f1f 0%, #050505 100%); }
+
+/* Shine across the main heading (CSS only). */
+.hero h1, .page-head h1 {
+  background: linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--accent-2) 50%, var(--text) 60%, var(--text) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s ease-in-out infinite;
+}
+@keyframes shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+
+/* Spotlight: a soft light follows the pointer over cards (position set by site.js). */
+.spot { position: relative; overflow: hidden; isolation: isolate; }
+.spot::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 0, 0, .07), transparent 70%);
+  transition: opacity .25s ease;
+}
+.spot:hover::after { opacity: 1; }
+
+/* Reveal on scroll: hidden only when JS is running, shown when it enters the viewport. */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Reading progress */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; pointer-events: none; }
+.scroll-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, #000 0%, #7a7a7a 60%, #d0d0d0 100%); }
+
+/* Theme toggle and back-to-top */
+.theme-toggle, .to-top {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--text); cursor: pointer;
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+.theme-toggle[hidden], .to-top[hidden] { display: none; }
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+  opacity: 0; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease; }
+.to-top.is-shown { opacity: 1; transform: none; }
+.theme-toggle svg path, .to-top svg path { fill: none; stroke: currentColor; }
+
+/* ---------- Dark theme (black to grey) ---------- */
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --bg-2: #000000;
+  --surface: #1d1d1d;
+  --surface-2: #121212;
+  --text: #f2f2f2;          /* 17:1 on --bg */
+  --muted: #b9b9b9;         /* 9.6:1 on --bg, 10.6:1 on --surface-2 */
+  --accent: #f2f2f2;
+  --accent-2: #a9a9a9;
+  --accent-soft: #2a2a2a;
+  --on-accent: #0d0d0d;
+  --line: #3a3a3a;
+  --warm: #5a5a5a;
+  --focus: #ffb48a;
+}
+:root[data-theme="dark"] .site-header { background: linear-gradient(180deg, #1b1b1b, #111); }
+:root[data-theme="dark"] .spot::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .08), transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .page-head h1 { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .to-top { transition: none; }
 }

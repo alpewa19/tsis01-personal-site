@@ -98,7 +98,8 @@ Written before any site code was generated (tag `baseline`).
 | B12 | Agentic review and fixes | T7 | Must | 2 |
 | B13 | Manual test with another person, fixes | T6 | Must | 2 |
 | B14 | Release tag, final deploy, report | T8 | Must | 2 |
-| B15 | Dark mode | NFR-03 | Won't (this release) | – |
+| B15 | Dark mode | NFR-03 | ~~Won't~~ Done 4 Dec (owner request) | 2 |
+| B17 | Monochrome gradient palette, theme toggle, reading progress bar, back-to-top button, scroll reveal, spotlight cards, heading shine (owner request 4 Dec) | NFR-01, NFR-03 | Could | 2 |
 | B16 | Change request 3 Dec (owner): no published e-mail; remove the contact form and `mailto:` code, contact page with GitHub and LinkedIn links; hobbies as a list and activities with optional place and period; projects with an optional repository or demo link; tests TC-08 and the e-mail checks updated | FR-07, FR-09 (dropped), NFR-04, US-04, AC-05, AC-06 | Must | 2 |
 
 **Iteration 1 (3–4 Dec):** B1–B8, a working trilingual prototype on InfinityFree.

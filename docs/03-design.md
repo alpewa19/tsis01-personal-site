@@ -107,6 +107,13 @@ Diagrams (editable PlantUML):
 | D4 | Own CSS, system fonts, inline SVG icons | Bootstrap / Tailwind, Google Fonts, icon packs | Small site; no licence chain; design is clearly original (the brief fails both students on similar sites); no third-party requests | More hand-written CSS |
 | D5 | Build with Node.js locally, upload only `dist/` | Write 21 files by hand | Text in one place (NFR-07); missing translations fail the build | Node is needed on the author's machine (not on the server) |
 
+## 4a. Visual update (4 Dec, owner request)
+
+- Palette changed from teal to a monochrome white → grey → black gradient; all text pairs keep ≥ 4.5:1 (values noted in `site.css`).
+- Dark theme: follows the system setting, can be switched with a button; the choice is kept in `localStorage` (only the word `light` or `dark`, nothing personal). Without JavaScript the light theme is shown.
+- Motion: heading shine, spotlight that follows the pointer over cards, cards fading in on scroll, a reading progress bar and a back-to-top button. All are off under `prefers-reduced-motion`, and content is fully visible without JavaScript.
+- The effects were chosen after looking at the React Bits catalogue (github.com/DavidHDev/react-bits, MIT). No code was copied: React Bits components are React, this site is plain HTML/CSS/JS, and each effect was written from scratch in `site.css` and `site.js`.
+
 ## 5. Reused components and licences
 
 None. No frameworks, fonts or icon packs. Test-only tools (headless Chrome via DevTools protocol, `axe-core` run in the test browser) are dev dependencies and are not uploaded. Their licences are listed in `README.md`.

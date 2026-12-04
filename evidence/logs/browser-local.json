@@ -1,6 +1,6 @@
 {
   "base": "local dist/",
-  "ranAt": "2026-12-03T13:13:26.483Z",
+  "ranAt": "2026-12-04T17:20:43.965Z",
   "results": [
     {
       "id": "TC-01",
@@ -85,6 +85,12 @@
       "name": "reduced motion",
       "pass": true,
       "detail": "animated elements: 0"
+    },
+    {
+      "id": "TC-16",
+      "name": "added features",
+      "pass": true,
+      "detail": "{\"before\":\"light\",\"after\":\"dark\",\"kept\":\"dark\",\"hiddenBefore\":3,\"notShown\":0,\"top\":true,\"progress\":\"1.0000\"} "
     }
   ]
 }

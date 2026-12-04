@@ -13,7 +13,10 @@
     "switcherLabel": "Язык",
     "githubUrl": "https://github.com/alpewa19",
     "githubLabel": "GitHub",
-    "linkedinUrl": "https://www.linkedin.com/in/ruslan-alpenov-42379023b/"
+    "linkedinUrl": "https://www.linkedin.com/in/ruslan-alpenov-42379023b/",
+    "themeDark": "Тёмная тема",
+    "themeLight": "Светлая тема",
+    "backToTop": "Наверх"
   },
   "nav": {
     "index": "Главная",

@@ -13,7 +13,10 @@
     "switcherLabel": "Тіл",
     "githubUrl": "https://github.com/alpewa19",
     "githubLabel": "GitHub",
-    "linkedinUrl": "https://www.linkedin.com/in/ruslan-alpenov-42379023b/"
+    "linkedinUrl": "https://www.linkedin.com/in/ruslan-alpenov-42379023b/",
+    "themeDark": "Қараңғы тақырып",
+    "themeLight": "Жарық тақырып",
+    "backToTop": "Жоғарыға"
   },
   "nav": {
     "index": "Басты бет",

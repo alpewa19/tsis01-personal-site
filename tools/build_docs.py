@@ -72,7 +72,7 @@ parts = [
     "## 7. AI workflow and agentic review\n\n" + (REPORT / "ai-workflow.md").read_text(encoding="utf-8") + "\n\n" + doc("07-review.md", 2),
     "## 8. Deployment and launch\n\n" + doc("08-deployment.md", 2)
     + "\n\n### Screenshots\n\n" + shots("live", ["kk-index-1280", "en-index-375", "ru-projects-375", "kk-contact", "404"])
-    + "\n\n" + shots("local", ["kk-index-1280", "en-index-375", "ru-menu-open-375", "en-lang-focus"]),
+    + "\n\n" + shots("local", ["en-index-1280", "kk-projects-dark", "en-index-375", "ru-menu-open-375", "en-lang-focus"]),
     "## 9. Checkpoints with the teacher\n\n" + (REPORT / "checkpoints.md").read_text(encoding="utf-8"),
     "## 10. Reflection\n\n" + (REPORT / "reflection.md").read_text(encoding="utf-8"),
 ]

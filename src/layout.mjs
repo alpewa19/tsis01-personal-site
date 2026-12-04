@@ -6,7 +6,8 @@ import { LANGS, PAGES, binder, attr } from './render.mjs';
 function brandMark(c) {
   const { t } = binder(c);
   return `<svg class="brand__mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
-        <rect x="1.5" y="1.5" width="37" height="37" rx="9" class="mark-bg"/>
+        <defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9" class="mark-bg" fill="url(#g-brand)"/>
         <path d="M8 30 L20 9 L32 30" class="mark-line"/>
       </svg>
       <span class="brand__name">${t('site.name')}</span>`;
@@ -61,6 +62,7 @@ export function layout({ content, all, page, body }) {
 </head>
 <body class="page-${page}">
   <a class="skip-link" href="#main">${t('site.skipLink')}</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="index.html">
@@ -72,6 +74,10 @@ export function layout({ content, all, page, body }) {
       </button>
       ${nav(c, page)}
       ${switcher(c, all, page)}
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="${a('site.themeDark')}" data-label-light="${a('site.themeLight')}" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <span class="visually-hidden">${t('site.themeDark')}</span>
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -84,6 +90,7 @@ ${body}
       <p>${t('footer.copyright')}</p>
     </div>
   </footer>
+  <a class="to-top" href="#main" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="visually-hidden">${t('site.backToTop')}</span></a>
 </body>
 </html>
 `;

@@ -17,7 +17,9 @@ export async function launch(port = 9333) {
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'site-chrome-'))
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    // e.g. CHROME_ARGS='--host-resolver-rules=MAP ruslanalpenov.freedev.app 185.27.134.118' when a local DNS cache is stale
+    ...(process.env.CHROME_ARGS ? [process.env.CHROME_ARGS] : []), 'about:blank',
   ], { stdio: 'ignore' })
   let targets
   for (let i = 0; i < 50; i++) {
